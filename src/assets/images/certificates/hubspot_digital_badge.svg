@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="digGrad" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="70%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </radialGradient>
+  </defs>
+  <!-- Outer Seal -->
+  <circle cx="60" cy="60" r="56" fill="url(#digGrad)" stroke="#ea580c" stroke-width="3"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- Digital Media Video/Content Play & Audio Beacon -->
+  <rect x="36" y="36" width="48" height="48" rx="12" fill="#ea580c"/>
+  <polygon points="52,48 52,72 72,60" fill="#ffffff"/>
+</svg>

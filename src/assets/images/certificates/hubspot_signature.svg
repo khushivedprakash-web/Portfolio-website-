@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50" width="160" height="50">
+  <path d="M10 32 Q 26 8, 36 28 T 54 24 Q 68 12, 78 30 T 98 22 Q 118 8, 132 28 L 152 20" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M18 36 Q 55 42, 120 34" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="80" y="47" fill="#6b7280" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" text-anchor="middle">CEO Yamini Rangan</text>
+</svg>
