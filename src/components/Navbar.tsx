@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight, Sparkles, Download } from 'lucide-react';
 import { personalInfo, portfolioImages } from '../data/portfolioData';
+import { downloadPdfCv } from '../utils/generatePdfCv';
 
 interface NavbarProps {
   onOpenContact: (presetService?: string) => void;
+  onOpenResume?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenResume }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -75,8 +77,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             ))}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* CTA Buttons */}
+          <div className="hidden md:flex items-center gap-3">
+            {/* Direct PDF Download CV Button */}
+            <button
+              id="nav-download-cv-btn"
+              onClick={() => downloadPdfCv()}
+              className="px-4 py-2 rounded-full text-xs font-semibold text-purple-200 hover:text-white bg-purple-950/70 hover:bg-purple-900 border border-purple-700/50 hover:border-pink-500/50 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+              title="Download Khushi's CV as PDF"
+            >
+              <Download className="w-3.5 h-3.5 text-pink-400" />
+              <span>Download CV (PDF)</span>
+            </button>
+
             <button
               id="nav-hire-me-btn"
               onClick={() => onOpenContact()}
@@ -131,13 +144,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 </a>
               ))}
               <div className="pt-2 border-t border-purple-900/40 mt-1 flex flex-col gap-2">
+                {/* Direct PDF Download CV Button in Mobile Drawer */}
+                <button
+                  id="mobile-nav-download-cv-btn"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    downloadPdfCv();
+                  }}
+                  className="w-full py-3 rounded-full text-center text-sm font-bold text-white bg-gradient-to-r from-pink-600 to-purple-600 shadow-lg shadow-pink-950/50 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Direct PDF Download CV</span>
+                </button>
+
                 <button
                   id="mobile-nav-hire-btn"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenContact();
                   }}
-                  className="w-full py-3 rounded-full text-center text-sm font-semibold text-white bg-gradient-to-r from-rose-600 to-purple-600 shadow-lg shadow-pink-900/40 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="w-full py-3 rounded-full text-center text-sm font-semibold text-white bg-purple-900/80 hover:bg-purple-800 border border-purple-700/60 shadow-lg shadow-pink-900/20 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
                   <span>Hire Me</span>
                   <ArrowRight className="w-4 h-4" />

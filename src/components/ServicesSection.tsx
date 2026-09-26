@@ -12,6 +12,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { servicesData } from '../data/portfolioData';
+import { allImages } from '../data/imageAssets';
 import { ServiceItem } from '../types';
 
 interface ServicesSectionProps {

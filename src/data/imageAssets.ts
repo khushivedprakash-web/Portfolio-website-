@@ -20,9 +20,9 @@ import socialBadge from '../assets/images/certificates/hubspot_social_badge.svg'
 import digitalBadge from '../assets/images/certificates/hubspot_digital_badge.svg';
 
 // Certificate Documents (Original full certificates)
-import aeoCertificate from '../assets/images/regenerated_image_1789743906710.png';
-import socialCertificate from '../assets/images/regenerated_image_1789743908174.png';
-import digitalCertificate from '../assets/images/hubspot_certificate_1789742939260.jpg';
+import aeoCertificate from '../assets/images/regenerated_image_1790441974789.png';
+import socialCertificate from '../assets/images/regenerated_image_1790441976336.png';
+import digitalCertificate from '../assets/images/regenerated_image_1790441977958.png';
 
 // Portraits & Badges
 import heroPortrait from '../assets/images/khushi_hero_portrait_1789573424396.jpg';

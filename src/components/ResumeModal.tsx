@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
-import { X, Download, Printer, GraduationCap, Briefcase, Award, CheckCircle, Mail, MapPin } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Download, Printer, GraduationCap, Briefcase, Award, CheckCircle, Mail, MapPin, CheckCircle2, ExternalLink } from 'lucide-react';
 import { personalInfo, educationData, experienceData, statsData } from '../data/portfolioData';
+import { downloadPdfCv } from '../utils/generatePdfCv';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -8,6 +9,9 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+  const [downloading, setDownloading] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -23,6 +27,20 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   const handlePrint = () => {
     window.print();
+  };
+
+  const handleDirectDownload = () => {
+    setDownloading(true);
+    try {
+      downloadPdfCv();
+      setTimeout(() => {
+        setDownloading(false);
+        setDownloaded(true);
+        setTimeout(() => setDownloaded(false), 2500);
+      }, 300);
+    } catch {
+      setDownloading(false);
+    }
   };
 
   return (
@@ -44,19 +62,58 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            {/* Direct PDF Download Button */}
+            <button
+              id="resume-modal-header-download-btn"
+              onClick={handleDirectDownload}
+              className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white shadow-md shadow-pink-950/60 flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              title="Download PDF directly to your device"
+            >
+              {downloading ? (
+                <>
+                  <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Downloading...</span>
+                </>
+              ) : downloaded ? (
+                <>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" />
+                  <span>Downloaded!</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download PDF</span>
+                </>
+              )}
+            </button>
+
+            <a
+              id="resume-modal-google-doc-link"
+              href={personalInfo.cvGoogleDocUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-950/80 hover:bg-purple-900 text-purple-200 hover:text-white border border-purple-700/50 transition-colors"
+              title="Open original CV in Google Docs"
+            >
+              <ExternalLink className="w-3.5 h-3.5 text-pink-400" />
+              <span>Google Doc</span>
+            </a>
+
             <button
               onClick={handlePrint}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-900/60 hover:bg-purple-800 text-purple-200 hover:text-white border border-purple-700/50 flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Print CV or Save as PDF via browser"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Print / Save PDF</span>
+              <span className="hidden sm:inline">Print</span>
             </button>
+
             {/* Prominent Cross Button to leave current screen */}
             <button
               id="close-resume-modal-btn"
               onClick={onClose}
-              className="w-10 h-10 rounded-full flex items-center justify-center bg-black/80 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-lg transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-black/80 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-lg transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group ml-1"
               aria-label="Close CV screen"
               title="Close (Esc)"
             >
@@ -199,24 +256,58 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         {/* Modal Bottom action */}
         <div className="p-4 border-t border-purple-800/40 bg-[#16082e] flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-purple-300">
-            Click Print to download as a clean formatted PDF document.
+            Download a formatted PDF copy directly to your device or print.
           </p>
-          <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
             <button
               type="button"
               id="btn-close-resume-modal-bottom"
               onClick={onClose}
-              className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-semibold text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-900 border border-purple-800/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-900 border border-purple-800/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
             >
               <X className="w-4 h-4 text-pink-400" />
               <span>Close Screen</span>
             </button>
-            <button
-              onClick={handlePrint}
-              className="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 shadow-md shadow-pink-950 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            <a
+              id="resume-modal-bottom-google-doc-link"
+              href={personalInfo.cvGoogleDocUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-900 border border-purple-800/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+              title="Open Google Doc in new tab"
             >
-              <Download className="w-4 h-4" />
-              <span>Download / Print CV</span>
+              <ExternalLink className="w-4 h-4 text-pink-400" />
+              <span>Google Doc</span>
+            </a>
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-purple-200 hover:text-white bg-purple-900/60 hover:bg-purple-800 border border-purple-700/50 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            >
+              <Printer className="w-4 h-4 text-purple-300" />
+              <span>Print</span>
+            </button>
+            <button
+              id="resume-modal-bottom-download-pdf-btn"
+              onClick={handleDirectDownload}
+              className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 shadow-md shadow-pink-950 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-w-[150px]"
+            >
+              {downloading ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Downloading...</span>
+                </>
+              ) : downloaded ? (
+                <>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+                  <span>PDF Downloaded!</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-4 h-4" />
+                  <span>Direct Download PDF</span>
+                </>
+              )}
             </button>
           </div>
         </div>

@@ -54,7 +54,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#120824] text-white flex flex-col selection:bg-pink-500 selection:text-white">
       {/* Top sticky navigation */}
-      <Navbar onOpenContact={handleOpenContact} />
+      <Navbar onOpenContact={handleOpenContact} onOpenResume={handleOpenResume} />
 
       {/* Main Content Sections faithfully matching the uploaded screenshots */}
       <main className="flex-grow">

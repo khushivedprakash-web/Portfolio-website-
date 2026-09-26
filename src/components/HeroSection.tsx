@@ -1,13 +1,31 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Download, Sparkles, Youtube, Instagram, Facebook, Linkedin, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { personalInfo, portfolioImages } from '../data/portfolioData';
+import { downloadPdfCv } from '../utils/generatePdfCv';
 
 interface HeroSectionProps {
   onOpenContact: () => void;
-  onOpenResume: () => void;
+  onOpenResume?: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onOpenResume }) => {
+  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'downloading' | 'downloaded'>('idle');
+
+  const handleDirectDownload = () => {
+    setDownloadStatus('downloading');
+    try {
+      downloadPdfCv();
+      setTimeout(() => {
+        setDownloadStatus('downloaded');
+        setTimeout(() => {
+          setDownloadStatus('idle');
+        }, 2500);
+      }, 300);
+    } catch {
+      setDownloadStatus('idle');
+    }
+  };
+
   return (
     <section
       id="home"
@@ -49,14 +67,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onOpenR
 
             {/* Buttons & Socials matching screenshot 4 */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-8 w-full sm:w-auto">
-              {/* Download CV button */}
+              {/* Direct PDF Download CV button */}
               <button
                 id="hero-download-cv-btn"
-                onClick={onOpenResume}
-                className="px-8 py-3.5 rounded-full text-base font-semibold text-white bg-gradient-to-r from-[#e11d48] via-[#db2777] to-[#c026d3] hover:from-[#be123c] hover:to-[#a21caf] shadow-xl shadow-pink-950/50 hover:shadow-pink-600/30 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer min-w-[160px]"
+                onClick={handleDirectDownload}
+                className="px-8 py-3.5 rounded-full text-base font-semibold text-white bg-gradient-to-r from-[#e11d48] via-[#db2777] to-[#c026d3] hover:from-[#be123c] hover:to-[#a21caf] shadow-xl shadow-pink-950/50 hover:shadow-pink-600/30 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer min-w-[180px]"
+                title="Direct PDF download of Khushi's CV"
               >
-                <Download className="w-5 h-5" />
-                <span>Download CV</span>
+                {downloadStatus === 'downloading' ? (
+                  <>
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Downloading PDF...</span>
+                  </>
+                ) : downloadStatus === 'downloaded' ? (
+                  <>
+                    <CheckCircle2 className="w-5 h-5 text-emerald-300" />
+                    <span>PDF Downloaded!</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-5 h-5" />
+                    <span>Download CV (PDF)</span>
+                  </>
+                )}
               </button>
 
               {/* Hire Me button */}
@@ -66,10 +99,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onOpenR
                 className="px-8 py-3.5 rounded-full text-base font-semibold text-white bg-gradient-to-r from-[#e11d48] via-[#db2777] to-[#c026d3] hover:from-[#be123c] hover:to-[#a21caf] shadow-xl shadow-pink-950/50 hover:shadow-pink-600/30 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer min-w-[140px]"
               >
                 <span>Hire Me</span>
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4 text-pink-300" />
               </button>
 
-              {/* Social Icons matching screenshot 4 (Facebook, YouTube, Instagram) */}
+              {/* Social Icons matching screenshot 4 (Facebook, YouTube, Instagram, LinkedIn) */}
               <div className="flex items-center gap-3 pt-2 sm:pt-0">
                 <a
                   href={personalInfo.socials.facebook}

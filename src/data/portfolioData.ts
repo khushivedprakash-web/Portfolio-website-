@@ -11,9 +11,9 @@ import aiHumanizerImg from '../assets/images/pilot_ai_humanizer_exact_1789575723
 import typingMasterImg from '../assets/images/typepro_typing_exact_1789575735893.jpg';
 import coachingInstituteImg from '../assets/images/adhar_computer_exact_1789575749221.jpg';
 import seoAuditImg from '../assets/images/seo_audit_dashboard_1789574177577.jpg';
-import youtubeChannelImg from '../assets/images/youtube_channel_view_1789574191151.jpg';
-import instagramProfile1Img from '../assets/images/instagram_creator_profile_1789574210510.jpg';
-import instagramProfile2Img from '../assets/images/instagram_lifestyle_profile_1789574230284.jpg';
+import ytCreatorChannelImg from '../assets/images/yt_creator_channel_1790432621486.jpg';
+import instaVlogProfileImg from '../assets/images/insta_vlog_profile_1790432666745.jpg';
+import instaCreatorProfileImg from '../assets/images/insta_creator_page_1790432643978.jpg';
 
 import { ServiceItem, EducationItem, ExperienceItem, StatItem, ProjectItem } from '../types';
 
@@ -34,9 +34,9 @@ export const portfolioImages = {
     typingMaster: typingMasterImg,
     coachingInstitute: coachingInstituteImg,
     seoAudit: seoAuditImg,
-    youtubeChannel: youtubeChannelImg,
-    instagramProfile1: instagramProfile1Img,
-    instagramProfile2: instagramProfile2Img,
+    youtubeChannel: ytCreatorChannelImg,
+    instagramProfile1: instaVlogProfileImg,
+    instagramProfile2: instaCreatorProfileImg,
   }
 };
 
@@ -53,11 +53,14 @@ export const personalInfo = {
   location: "New Delhi, India",
   educationInstitution: "Lady Shri Ram College DU",
   socials: {
-    facebook: "https://facebook.com",
-    youtube: "https://www.youtube.com/@khushivedprakash",
-    instagram: "https://www.instagram.com/khushivedprakash_youtuber?stkn=OXRsN3BqOGk0cjI2",
-    linkedin: "https://linkedin.com",
+    facebook: "https://www.facebook.com/share/19b7CjHnXd/",
+    youtube: "https://youtube.com/@khushivedprakash?si=-exB41xsucEibh8z",
+    instagram: "https://www.instagram.com/khushivedprakash?stkn=MTh5N3h6c2JicTA5eQ==",
+    linkedin: "https://www.linkedin.com/in/khushi-ved-ab61b830b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   },
+  cvGoogleDocUrl: "https://docs.google.com/document/d/1JUwz-UczbMmrRTsu_tjSrRgRMtIwUBBf/edit?usp=drivesdk&ouid=111398723125406620289&rtpof=true&sd=true",
+  cvDirectPdfUrl: "https://docs.google.com/document/d/1JUwz-UczbMmrRTsu_tjSrRgRMtIwUBBf/export?format=pdf",
+  cvLocalPdfUrl: "/Khushi_Ved_Prakash_CV.pdf",
 };
 
 export const statsData: StatItem[] = [
@@ -296,8 +299,7 @@ export const portfolioProjects: ProjectItem[] = [
     description: "Complete technical and on-page SEO overhaul solving 150+ crawl bottlenecks, indexing issues, and schema gaps.",
     image: portfolioImages.recentWork.seoAudit,
     tags: ["Technical Audit", "Core Web Vitals", "Crawl Error Resolution", "Schema Markup"],
-    metrics: "PageSpeed 96 • +210% Organic Traffic Growth",
-    link: "https://audit-report.demo"
+    metrics: "PageSpeed 96 • +210% Organic Traffic Growth"
   },
   {
     id: "seo-audit-2",
@@ -306,8 +308,7 @@ export const portfolioProjects: ProjectItem[] = [
     description: "Strategic content gap analysis, high-intent keyword mapping, and backlink profile optimization.",
     image: portfolioImages.recentWork.seoAudit,
     tags: ["Ahrefs", "Google Search Console", "SERP Top 3", "Content Gap"],
-    metrics: "Rank #1 for 18 High-Intent Commercial Keywords",
-    link: "https://keywords-report.demo"
+    metrics: "Rank #1 for 18 High-Intent Commercial Keywords"
   },
   {
     id: "seo-audit-3",
@@ -316,39 +317,38 @@ export const portfolioProjects: ProjectItem[] = [
     description: "Google Business Profile optimization, local citations cleanup, and review acquisition funnel.",
     image: portfolioImages.recentWork.seoAudit,
     tags: ["Local SEO", "Google Map Pack", "Local Citations", "NAP Consistency"],
-    metrics: "+340% Local Calls • #1 Local Pack Position",
-    link: "https://local-seo.demo"
+    metrics: "+340% Local Calls • #1 Local Pack Position"
   },
 
   // --- SOCIAL MEDIA PAGES (Screenshot 3) ---
   {
     id: "social-youtube",
-    title: "YouTube Creator Channel",
+    title: "YouTube Creator Channel (@khushivedprakash)",
     category: "Socia Media Pages",
-    description: "Verified creator channel featuring lifestyle, travel, and festive daily life vlogs by Khushi Ved Prakash with 609 published videos and 1.42K subscribers.",
+    description: "Official YouTube creator channel of Khushi Ved Prakash (@khushivedprakash) with 1.45K subscribers, family vlog banner, daily life reels, and featured video for Lady Shri Ram College DU Fest Tarang.",
     image: portfolioImages.recentWork.youtubeChannel,
-    tags: ["@khushivedprakash", "1.42K Subscribers", "609 Videos"],
-    metrics: "1.42K Subscribers • 609 Published Videos",
-    link: "https://www.youtube.com/@khushivedprakash"
+    tags: ["@khushivedprakash", "1.45K Subscribers", "Daily Life in Reel", "LSR Tarang Fest"],
+    metrics: "1.45K Subscribers • Daily Life in Reels",
+    link: "https://youtube.com/@khushivedprakash?si=-exB41xsucEibh8z"
   },
   {
     id: "social-instagram-1",
-    title: "Instagram Creator Profile",
+    title: "Instagram Creator Profile (@khushivedprakash_youtuber)",
     category: "Socia Media Pages",
-    description: "Professional creator dashboard reaching over 3.1 Million accounts in 30 days with lifestyle, style, and tech reels, 2,413 followers, and 252 posts.",
+    description: "Digital creator and Delhi youtuber profile with 306 posts, 2,353 followers, and a professional dashboard recording 197.4K views in the last 30 days.",
     image: portfolioImages.recentWork.instagramProfile1,
-    tags: ["@khushivedprakash", "2,413 Followers", "252 Posts"],
-    metrics: "3.1M Accounts Reached in 30 Days • 2.4K Followers",
-    link: "https://www.instagram.com/khushivedprakash_youtuber?stkn=OXRsN3BqOGk0cjI2"
+    tags: ["@khushivedprakash_youtuber", "2,353 Followers", "197.4K 30-Day Views", "Delhi Youtuber"],
+    metrics: "197.4K Views in Last 30 Days • 2,353 Followers • 306 Posts",
+    link: "https://www.instagram.com/khushivedprakash?stkn=MTh5N3h6c2JicTA5eQ=="
   },
   {
     id: "social-instagram-2",
-    title: "Instagram Community Profile",
+    title: "Instagram Content Creator Profile (@khushivedprakash)",
     category: "Socia Media Pages",
-    description: "Visual storyteller and lifestyle profile reaching 130.8K accounts in 30 days across 442 curated posts, story highlights, and high community engagement.",
+    description: "Content and reel creator profile representing Lady Shri Ram College (LSR'27 • Delhi) with 452 posts, 584 followers, and 59.8K 30-day views.",
     image: portfolioImages.recentWork.instagramProfile2,
-    tags: ["@khushivedprakash", "130.8K 30-Day Reach", "442 Posts"],
-    metrics: "130.8K Accounts Reached in 30 Days • 442 Posts",
-    link: "https://www.instagram.com/khushivedprakash_youtuber?stkn=OXRsN3BqOGk0cjI2"
+    tags: ["@khushivedprakash", "Reel Creator", "LSR'27 • Delhi", "59.8K 30-Day Views"],
+    metrics: "59.8K Views in Last 30 Days • 452 Posts • LSR'27",
+    link: "https://www.instagram.com/khushivedprakash?stkn=MTh5N3h6c2JicTA5eQ=="
   }
 ];

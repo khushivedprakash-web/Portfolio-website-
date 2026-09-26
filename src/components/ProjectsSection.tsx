@@ -1,8 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Sparkles, X, CheckCircle2, ArrowRight, Plus, Camera, Upload, RotateCcw, Image as ImageIcon, Crop } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Sparkles, X, CheckCircle2, ArrowRight, Camera, Upload, Image as ImageIcon, Crop } from 'lucide-react';
 import { portfolioProjects } from '../data/portfolioData';
 import { ProjectItem } from '../types';
-import { AddProjectModal } from './AddProjectModal';
 import { ImageCropperModal } from './ImageCropperModal';
 
 interface ProjectsSectionProps {
@@ -15,7 +14,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   const [activeTab, setActiveTab] = useState<CategoryType>('Websites');
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
   const [notification, setNotification] = useState<string | null>(null);
 
   // State for Image Cropper modal
@@ -32,13 +30,24 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   // Load projects from localStorage or default portfolio
   const [projects, setProjects] = useState<ProjectItem[]>(() => {
     try {
-      const saved = localStorage.getItem('khushi_portfolio_projects_v2');
+      const saved = localStorage.getItem('khushi_portfolio_projects_v4') || localStorage.getItem('khushi_portfolio_projects_v3');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed.map((p: ProjectItem) => {
-            if (p.id === 'social-instagram-1' || p.id === 'social-instagram-2') {
-              return { ...p, link: 'https://www.instagram.com/khushivedprakash_youtuber?stkn=OXRsN3BqOGk0cjI2' };
+            const defaultMatch = portfolioProjects.find((dp) => dp.id === p.id);
+            if (defaultMatch && (p.id.startsWith('social-') || p.id.startsWith('seo-audit-') || !p.image)) {
+              return {
+                ...p,
+                image: defaultMatch.image,
+                link: defaultMatch.link,
+                description: defaultMatch.description,
+                metrics: defaultMatch.metrics,
+                tags: defaultMatch.tags
+              };
+            }
+            if (p.id.startsWith('seo-audit-') || p.category === 'SEO Audits') {
+              return { ...p, link: undefined };
             }
             return p;
           });
@@ -53,7 +62,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   const saveProjects = (updated: ProjectItem[]) => {
     setProjects(updated);
     try {
-      localStorage.setItem('khushi_portfolio_projects_v2', JSON.stringify(updated));
+      localStorage.setItem('khushi_portfolio_projects_v4', JSON.stringify(updated));
     } catch (e) {
       console.error('Failed to save portfolio to storage', e);
     }
@@ -229,27 +238,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
             })}
           </div>
 
-          {/* Action Bar: Add Project / Image + Reset */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-            <button
-              id="add-new-project-image-btn"
-              onClick={() => setIsAddModalOpen(true)}
-              className="px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-pink-600 hover:bg-pink-500 text-white border border-pink-400/50 shadow-lg shadow-pink-950 flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add Images & Projects</span>
-            </button>
-            <button
-              id="reset-portfolio-projects-btn"
-              onClick={handleResetToDefaults}
-              className="px-4 py-2 rounded-full text-xs font-semibold bg-purple-950/80 hover:bg-purple-900 text-purple-300 border border-purple-800/60 transition-colors cursor-pointer flex items-center gap-1.5"
-              title="Reset portfolio projects and images back to defaults"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Defaults</span>
-            </button>
-          </div>
-
           {/* Toast Notification */}
           {notification && (
             <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 text-xs font-medium animate-in fade-in slide-in-from-top-2 duration-200 shadow-lg">
@@ -321,7 +309,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                         {project.category}
                       </span>
                       <div className="flex items-center gap-2">
-                        {project.link && (
+                        {project.link && project.category !== 'SEO Audits' && (
                           <a
                             href={project.link}
                             target="_blank"
@@ -359,7 +347,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                         <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-pink-300 transition-colors leading-snug">
                           {project.title}
                         </h3>
-                        {project.link && (
+                        {project.link && project.category !== 'SEO Audits' && (
                           <a
                             href={project.link}
                             target="_blank"
@@ -496,7 +484,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
 
             {/* Modal actions */}
             <div className="pt-4 border-t border-purple-900/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-              {selectedProject.link ? (
+              {selectedProject.link && selectedProject.category !== 'SEO Audits' ? (
                 <div className="w-full sm:w-auto flex flex-col sm:flex-row items-start sm:items-center gap-2">
                   <a
                     href={selectedProject.link}
@@ -520,8 +508,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   </span>
                 </div>
               ) : (
-                <p className="text-xs text-purple-300">
-                  Crafted by Khushi Ved Prakash
+                <p className="text-xs text-purple-300 font-medium">
+                  {selectedProject.category === 'SEO Audits'
+                    ? 'Technical SEO & Ranking Case Study'
+                    : 'Crafted by Khushi Ved Prakash'}
                 </p>
               )}
               <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto">
@@ -559,14 +549,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
         accept="image/*"
         className="hidden"
         onChange={handleFileInputChange}
-      />
-
-      {/* Add Project and Image Modal */}
-      <AddProjectModal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        onAddProject={handleAddProject}
-        defaultCategory={activeTab}
       />
 
       {/* Image Cropper and Positioner Modal */}

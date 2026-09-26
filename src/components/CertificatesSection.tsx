@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, CheckCircle2, Award, Copy, Check, ExternalLink, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CheckCircle2, Award, ExternalLink, X } from 'lucide-react';
 import { certificatesData, CertificateItem } from '../data/toolsAndCertificatesData';
 
 export const CertificatesSection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (!selectedCert) return;
@@ -24,12 +23,6 @@ export const CertificatesSection: React.FC = () => {
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev >= certificatesData.length - 1 ? 0 : prev + 1));
-  };
-
-  const handleCopyCode = (code: string) => {
-    navigator.clipboard.writeText(code);
-    setCopiedCode(code);
-    setTimeout(() => setCopiedCode(null), 2500);
   };
 
   // Render HubSpot Academy logo with orange sprocket
@@ -167,11 +160,6 @@ export const CertificatesSection: React.FC = () => {
                       className="w-full h-full object-contain rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                      <span className="text-xs sm:text-sm font-bold px-4 py-2 rounded-full bg-pink-600 text-white shadow-xl flex items-center gap-1.5 scale-95 group-hover:scale-100 transition-transform">
-                        <span>Click to Enlarge</span>
-                      </span>
-                    </div>
                   </div>
 
                   {/* Card bottom bar with Certificate Title & Verification */}
@@ -261,44 +249,16 @@ export const CertificatesSection: React.FC = () => {
               {selectedCert.description}
             </p>
 
-            {/* Official Diploma / Certificate Document Image (Easily Replaceable) */}
+            {/* Official Diploma / Certificate Document Image */}
             {selectedCert.certificateImageUrl && (
-              <div className="mb-5 rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-50 group/img relative">
+              <div className="mb-6 rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-50 group/img relative">
                 <img
                   src={selectedCert.certificateImageUrl}
                   alt={`${selectedCert.title} Official Certificate`}
-                  className="w-full h-auto max-h-52 object-contain mx-auto transition-transform duration-300 group-hover/img:scale-[1.02]"
+                  className="w-full h-auto max-h-72 object-contain mx-auto transition-transform duration-300 group-hover/img:scale-[1.02]"
                 />
               </div>
             )}
-
-            {/* Credential Code */}
-            <div className="bg-neutral-100 p-4 rounded-xl flex items-center justify-between gap-2 mb-6">
-              <div className="overflow-hidden">
-                <span className="text-[10px] font-semibold text-neutral-500 uppercase block">
-                  Verification Code
-                </span>
-                <span className="text-xs font-mono text-neutral-800 font-semibold truncate block">
-                  {selectedCert.code}
-                </span>
-              </div>
-              <button
-                onClick={() => handleCopyCode(selectedCert.code)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
-              >
-                {copiedCode === selectedCert.code ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Code</span>
-                  </>
-                )}
-              </button>
-            </div>
 
             {/* Footer */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-neutral-200">
