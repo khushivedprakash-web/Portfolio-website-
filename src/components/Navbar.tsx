@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Sparkles, Download } from 'lucide-react';
+import { Menu, X, ArrowRight, Sparkles, Download, ChevronDown } from 'lucide-react';
 import { personalInfo, portfolioImages } from '../data/portfolioData';
 import { downloadPdfCv } from '../utils/generatePdfCv';
 
@@ -36,8 +36,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenResume }) =
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
     { name: 'Tools', href: '#tools' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Certificates', href: '#certificates' },
+    {
+      name: 'Portfolio & Certificates',
+      href: '#portfolio',
+      isCombined: true,
+      subItems: [
+        { name: 'Recent Projects', desc: 'Websites, SEO Audits, Social Pages', href: '#portfolio' },
+        { name: 'Certificates', desc: 'Verified HubSpot Academy Credentials', href: '#certificates' },
+      ],
+    },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -64,17 +71,54 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenResume }) =
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                className="text-sm font-medium text-purple-200/90 hover:text-white transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-gradient-to-r after:from-pink-500 after:to-purple-500 after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-300"
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+            {navLinks.map((link) => {
+              if (link.isCombined) {
+                return (
+                  <div key={link.name} className="relative group/dropdown py-1">
+                    <a
+                      href={link.href}
+                      id="nav-link-portfolio-and-certificates"
+                      className="text-sm font-medium text-purple-200/90 hover:text-white transition-colors flex items-center gap-1.5 relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-gradient-to-r after:from-pink-500 after:to-purple-500 after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-300 cursor-pointer"
+                    >
+                      <span>{link.name}</span>
+                      <ChevronDown className="w-3.5 h-3.5 text-purple-300 group-hover/dropdown:rotate-180 transition-transform duration-200" />
+                    </a>
+
+                    {/* Dropdown Menu on Hover */}
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 pointer-events-none group-hover/dropdown:opacity-100 group-hover/dropdown:pointer-events-auto transition-all duration-200 z-50">
+                      <div className="w-64 rounded-2xl bg-[#15072d]/95 border border-purple-700/60 p-2 shadow-2xl backdrop-blur-xl flex flex-col gap-1">
+                        {link.subItems?.map((item) => (
+                          <a
+                            key={item.name}
+                            href={item.href}
+                            className="px-3.5 py-2.5 rounded-xl hover:bg-purple-900/60 transition-colors group/item flex flex-col text-left"
+                          >
+                            <span className="text-xs font-bold text-white group-hover/item:text-pink-300 transition-colors">
+                              {item.name}
+                            </span>
+                            <span className="text-[11px] text-purple-300/80">
+                              {item.desc}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  className="text-sm font-medium text-purple-200/90 hover:text-white transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-gradient-to-r after:from-pink-500 after:to-purple-500 after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-300"
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
           {/* CTA Buttons */}
@@ -133,16 +177,45 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onOpenResume }) =
             </div>
 
             <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-lg text-base font-medium text-purple-100 hover:bg-purple-900/40 hover:text-pink-300 transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                if (link.isCombined) {
+                  return (
+                    <div key={link.name} className="flex flex-col rounded-xl bg-purple-950/40 border border-purple-800/40 p-2">
+                      <a
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        id="mobile-nav-link-portfolio-certificates"
+                        className="px-2 py-1.5 text-base font-semibold text-white hover:text-pink-300 transition-colors flex items-center justify-between"
+                      >
+                        <span>{link.name}</span>
+                      </a>
+                      <div className="flex items-center gap-2 mt-1.5 px-2">
+                        {link.subItems?.map((sub) => (
+                          <a
+                            key={sub.name}
+                            href={sub.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-xs px-3 py-1.5 rounded-lg bg-purple-900/80 border border-purple-700/60 text-purple-200 hover:text-white hover:border-pink-400 font-medium transition-colors"
+                          >
+                            {sub.name}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3 py-2 rounded-lg text-base font-medium text-purple-100 hover:bg-purple-900/40 hover:text-pink-300 transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
               <div className="pt-2 border-t border-purple-900/40 mt-1 flex flex-col gap-2">
                 {/* Direct PDF Download CV Button in Mobile Drawer */}
                 <button

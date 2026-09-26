@@ -236,6 +236,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                 </button>
               );
             })}
+            <a
+              href="#certificates"
+              id="tab-certificates-link"
+              className="px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-2 bg-purple-950/60 text-purple-200 border-purple-600/50 hover:bg-pink-600 hover:text-white hover:border-pink-500 flex items-center gap-1.5"
+            >
+              <span>Certificates</span>
+            </a>
           </div>
 
           {/* Toast Notification */}
@@ -293,41 +300,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   onClick={() => setSelectedProject(project)}
                   className="group relative flex flex-col bg-black rounded-xl overflow-hidden border border-purple-900/60 hover:border-pink-500/80 shadow-2xl shadow-black/60 hover:shadow-pink-950/40 transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
                 >
-                  {/* Image Preview Container - Aspect 16:9 matches the exact 1376x768 resolution */}
-                  <div className="relative aspect-video w-full overflow-hidden bg-neutral-950 border-b border-purple-900/40">
+                  {/* Image Preview Container */}
+                  <div className="relative aspect-video w-full overflow-hidden bg-black border-b border-purple-900/40 flex items-center justify-center">
                     <img
                       id={`project-img-${project.id}`}
                       src={project.image}
                       alt={project.title}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className={`w-full h-full ${
+                        project.id === 'social-youtube' || project.category === 'Socia Media Pages'
+                          ? 'object-contain object-center'
+                          : 'object-cover object-center'
+                      } group-hover:scale-[1.02] transition-transform duration-500`}
                     />
-
-                    {/* Overlay info on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3.5">
-                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-black/85 text-purple-200 border border-purple-700/50 backdrop-blur-sm pointer-events-none">
-                        {project.category}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        {project.link && project.category !== 'SEO Audits' && (
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-xs font-bold px-3 py-1.5 rounded-full bg-pink-600 hover:bg-pink-500 text-white border border-pink-400/60 shadow-lg flex items-center gap-1.5 transition-all hover:scale-105 cursor-pointer"
-                            title={project.category === 'Socia Media Pages' ? 'Visit Social Media Page' : 'Visit Live Website'}
-                          >
-                            <span>Visit</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                        <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-purple-900/90 text-purple-200 border border-purple-700/50 shadow-md flex items-center gap-1 pointer-events-none">
-                          <span>Details</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </span>
-                      </div>
-                    </div>
                   </div>
 
                   {/* Card Bottom Box */}
@@ -436,12 +421,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
               <X className="w-5 h-5 text-purple-100 group-hover:text-white transition-colors" />
             </button>
 
-            <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-black border border-purple-800/50">
+            <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-black border border-purple-800/50 flex items-center justify-center">
               <img
                 src={selectedProject.image}
                 alt={selectedProject.title}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center"
+                className={`w-full h-full ${
+                  selectedProject.id === 'social-youtube' || selectedProject.category === 'Socia Media Pages'
+                    ? 'object-contain object-center'
+                    : 'object-cover object-center'
+                }`}
               />
             </div>
 
