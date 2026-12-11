@@ -36,6 +36,26 @@ export interface StatItem {
   iconName: string;
 }
 
+export interface ExcelSheetTab {
+  sheetName: string;
+  columns: string[];
+  rows: (string | number)[][];
+}
+
+export interface ExcelSheetData {
+  fileName: string;
+  sheetName: string;
+  summary?: {
+    totalUrls: number;
+    healthScore: number;
+    passedChecks: number;
+    criticalErrorsResolved: number;
+  };
+  columns: string[];
+  rows: (string | number)[][];
+  sheets?: ExcelSheetTab[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -45,4 +65,6 @@ export interface ProjectItem {
   tags: string[];
   metrics?: string;
   link?: string;
+  pdfUrl?: string;
+  excelData?: ExcelSheetData;
 }

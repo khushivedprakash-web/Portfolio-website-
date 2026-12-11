@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Youtube, Instagram, Facebook, Linkedin, ArrowUp, X } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Youtube, Instagram, Facebook, Linkedin, X, Loader2 } from 'lucide-react';
 import { personalInfo, servicesData } from '../data/portfolioData';
 
 interface ContactSectionProps {
@@ -14,11 +14,54 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildMailtoUrl = () => {
+    const subject = encodeURIComponent(`Portfolio Inquiry: ${formState.service} — ${formState.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formState.name}\nEmail: ${formState.email}\nService: ${formState.service}\n\nMessage:\n${formState.message}`
+    );
+    return `mailto:khushivedprakash@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) return;
-    setSubmitted(true);
+    if (!formState.name || !formState.email || !formState.message || isSending) return;
+
+    setIsSending(true);
+    setSendError(null);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/khushivedprakash@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          service: formState.service,
+          message: formState.message,
+          _subject: `New Portfolio Inquiry: ${formState.service} from ${formState.name}`,
+          _replyto: formState.email,
+          _template: 'table',
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send automatically');
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSendError('Could not auto-dispatch right now. Opening your email app to send directly to khushivedprakash@gmail.com.');
+      window.location.href = buildMailtoUrl();
+      setSubmitted(true);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -180,13 +223,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                   <h4 className="text-xl font-bold text-white mb-2">
                     Thank You, {formState.name}!
                   </h4>
-                  <p className="text-sm text-neutral-300 max-w-md mx-auto mb-6">
-                    Your inquiry for <strong className="text-pink-300">{formState.service}</strong> has been received. Khushi will respond to <span className="text-white underline">{formState.email}</span> shortly.
+                  <p className="text-sm text-neutral-300 max-w-md mx-auto mb-4">
+                    Your inquiry for <strong className="text-pink-300">{formState.service}</strong> has been sent to <span className="text-pink-300 font-semibold">khushivedprakash@gmail.com</span>. Khushi will respond to <span className="text-white underline">{formState.email}</span> shortly.
                   </p>
+                  {sendError && (
+                    <p className="text-xs text-amber-300 max-w-md mx-auto mb-4">{sendError}</p>
+                  )}
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a
+                      href={buildMailtoUrl()}
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-purple-100 bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <Mail className="w-4 h-4 text-pink-300" />
+                      <span>Open in Email App</span>
+                    </a>
                     <button
                       onClick={() => {
                         setSubmitted(false);
+                        setSendError(null);
                         setFormState({ name: '', email: '', service: 'WordPress Website Design', message: '' });
                       }}
                       className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-purple-200 hover:text-white bg-purple-900/80 hover:bg-pink-600 border border-purple-700/60 transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
@@ -197,6 +251,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     <button
                       onClick={() => {
                         setSubmitted(false);
+                        setSendError(null);
                         setFormState({ name: '', email: '', service: 'WordPress Website Design', message: '' });
                       }}
                       className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs font-bold bg-pink-600 hover:bg-pink-500 text-white transition-colors cursor-pointer active:scale-95 shadow-lg"
@@ -276,10 +331,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                   <button
                     id="submit-contact-form-btn"
                     type="submit"
-                    className="w-full py-4 rounded-xl font-bold text-white text-base bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 shadow-xl shadow-pink-950/60 hover:shadow-pink-600/40 hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    disabled={isSending}
+                    className="w-full py-4 rounded-xl font-bold text-white text-base bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 disabled:opacity-60 shadow-xl shadow-pink-950/60 hover:shadow-pink-600/40 hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Send className="w-5 h-5" />
-                    <span>Send Inquiry</span>
+                    {isSending ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <span>Sending to Gmail...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-5 h-5" />
+                        <span>Send Inquiry</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}

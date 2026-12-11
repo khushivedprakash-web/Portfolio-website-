@@ -21,7 +21,8 @@ export interface ToolItem {
     | 'ahrefs'
     | 'pagespeed'
     | 'semrush'
-    | 'screamingfrog';
+    | 'screamingfrog'
+    | 'claude';
 }
 
 export interface CertificateItem {
@@ -76,15 +77,15 @@ export const toolsData: ToolItem[] = [
     iconType: 'netlify',
   },
   {
-    id: 'google-analytics-4',
-    name: 'Google Analytics 4',
-    category: 'Web Analytics & Conversions',
-    borderGradient: 'from-amber-400 via-orange-500 to-purple-600',
-    bgGradient: 'bg-white',
-    textColor: 'text-neutral-800',
-    description: 'User journeys, event-driven tracking, conversion funnels & retention',
-    imageUrl: allImages.tools.googleAnalytics,
-    iconType: 'ga4',
+    id: 'claude',
+    name: 'Claude AI',
+    category: 'AI Content, SEO & AEO Workflows',
+    borderGradient: 'from-orange-400 via-amber-500 to-rose-500',
+    bgGradient: 'bg-[#1f1512]',
+    textColor: 'text-white',
+    description: 'AI-powered SEO strategy, Answer Engine Optimization (AEO), technical audit analysis & high-converting copywriting',
+    imageUrl: allImages.tools.claude,
+    iconType: 'claude',
   },
   {
     id: 'google-keyword-planner',

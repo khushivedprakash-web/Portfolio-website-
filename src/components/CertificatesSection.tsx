@@ -203,12 +203,12 @@ export const CertificatesSection: React.FC = () => {
       {selectedCert && (
         <div
           id="certificate-modal-backdrop"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto"
           onClick={() => setSelectedCert(null)}
         >
           <div
             id="certificate-modal-container"
-            className="relative w-full max-w-2xl rounded-2xl bg-white text-neutral-900 p-8 sm:p-10 shadow-2xl border-4 border-[#ff7a59]/30 text-left overflow-hidden"
+            className="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-white text-neutral-900 shadow-2xl border-4 border-[#ff7a59]/30 text-left my-auto overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Prominent Cross Button to leave current screen */}
@@ -222,75 +222,77 @@ export const CertificatesSection: React.FC = () => {
               <X className="w-5 h-5 transition-colors" />
             </button>
 
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-3">
-                {renderBadge(selectedCert.badgeType)}
-                <div>
-                  <span className="text-xs font-bold text-[#ff7a59] uppercase tracking-wider block">
-                    Official HubSpot Academy Certificate
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900">
-                    {selectedCert.title}
-                  </h3>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-orange-50/70 border border-orange-200/80 mb-6">
-              <p className="text-xs text-neutral-500 uppercase font-semibold">
-                Certified Professional
-              </p>
-              <p className="text-xl font-bold text-neutral-900 mt-0.5">
-                {selectedCert.recipient}
-              </p>
-            </div>
-
-            <p className="text-sm text-neutral-700 leading-relaxed mb-4 font-normal">
-              {selectedCert.description}
-            </p>
-
-            {/* Official Diploma / Certificate Document Image */}
-            {selectedCert.certificateImageUrl && (
-              <div className="mb-6 rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-50 group/img relative">
-                <img
-                  src={selectedCert.certificateImageUrl}
-                  alt={`${selectedCert.title} Official Certificate`}
-                  className="w-full h-auto max-h-72 object-contain mx-auto transition-transform duration-300 group-hover/img:scale-[1.02]"
-                />
-              </div>
-            )}
-
-            {/* Footer */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-neutral-200">
-              <div className="flex items-center justify-between w-full sm:w-auto gap-4">
-                {renderHubSpotLogo()}
-                <div className="text-right sm:hidden">
-                  <p className="text-xs font-semibold text-neutral-900">
-                    {selectedCert.validity}
-                  </p>
-                  <p className="text-[10px] text-neutral-500">
-                    CEO Yamini Rangan
-                  </p>
+            <div className="overflow-y-auto p-6 sm:p-8 flex-1">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  {renderBadge(selectedCert.badgeType)}
+                  <div>
+                    <span className="text-xs font-bold text-[#ff7a59] uppercase tracking-wider block">
+                      Official HubSpot Academy Certificate
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900">
+                      {selectedCert.title}
+                    </h3>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
-                <button
-                  type="button"
-                  id="btn-close-cert-modal-bottom"
-                  onClick={() => setSelectedCert(null)}
-                  className="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-semibold text-neutral-700 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                >
-                  <X className="w-4 h-4 text-neutral-600" />
-                  <span>Close Screen</span>
-                </button>
-                <div className="hidden sm:block text-right">
-                  <p className="text-xs font-semibold text-neutral-900">
-                    {selectedCert.validity}
-                  </p>
-                  <p className="text-[10px] text-neutral-500">
-                    Authorized by CEO Yamini Rangan
-                  </p>
+              <div className="p-4 rounded-xl bg-orange-50/70 border border-orange-200/80 mb-6">
+                <p className="text-xs text-neutral-500 uppercase font-semibold">
+                  Certified Professional
+                </p>
+                <p className="text-xl font-bold text-neutral-900 mt-0.5">
+                  {selectedCert.recipient}
+                </p>
+              </div>
+
+              <p className="text-sm text-neutral-700 leading-relaxed mb-4 font-normal">
+                {selectedCert.description}
+              </p>
+
+              {/* Official Diploma / Certificate Document Image */}
+              {selectedCert.certificateImageUrl && (
+                <div className="mb-6 rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-50 group/img relative flex items-center justify-center">
+                  <img
+                    src={selectedCert.certificateImageUrl}
+                    alt={`${selectedCert.title} Official Certificate`}
+                    className="w-full h-auto max-h-[50vh] object-contain mx-auto transition-transform duration-300 group-hover/img:scale-[1.02]"
+                  />
+                </div>
+              )}
+
+              {/* Footer */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-neutral-200">
+                <div className="flex items-center justify-between w-full sm:w-auto gap-4">
+                  {renderHubSpotLogo()}
+                  <div className="text-right sm:hidden">
+                    <p className="text-xs font-semibold text-neutral-900">
+                      {selectedCert.validity}
+                    </p>
+                    <p className="text-[10px] text-neutral-500">
+                      CEO Yamini Rangan
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                  <button
+                    type="button"
+                    id="btn-close-cert-modal-bottom"
+                    onClick={() => setSelectedCert(null)}
+                    className="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-semibold text-neutral-700 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <X className="w-4 h-4 text-neutral-600" />
+                    <span>Close Screen</span>
+                  </button>
+                  <div className="hidden sm:block text-right">
+                    <p className="text-xs font-semibold text-neutral-900">
+                      {selectedCert.validity}
+                    </p>
+                    <p className="text-[10px] text-neutral-500">
+                      Authorized by CEO Yamini Rangan
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

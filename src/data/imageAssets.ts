@@ -11,6 +11,7 @@ import ahrefs from '../assets/images/tools/ahrefs.svg';
 import pagespeedInsights from '../assets/images/tools/pagespeed_insights.svg';
 import semrush from '../assets/images/tools/semrush.svg';
 import screamingFrog from '../assets/images/tools/screaming_frog.svg';
+import claude from '../assets/images/tools/claude.svg';
 
 // Certificates
 import hubspotLogo from '../assets/images/certificates/hubspot_academy_logo.svg';
@@ -57,6 +58,7 @@ export const allImages = {
     pagespeedInsights,
     semrush,
     screamingFrog,
+    claude,
   },
   certificates: {
     hubspotLogo,

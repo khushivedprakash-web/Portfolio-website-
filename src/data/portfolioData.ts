@@ -14,8 +14,11 @@ import seoAuditImg from '../assets/images/seo_audit_dashboard_1789574177577.jpg'
 import ytCreatorChannelImg from '../assets/images/yt_creator_channel_1790432621486.jpg';
 import instaVlogProfileImg from '../assets/images/insta_vlog_profile_1790432666745.jpg';
 import instaCreatorProfileImg from '../assets/images/insta_creator_page_1790432643978.jpg';
+import any2DigitalWebsiteImg from '../assets/images/regenerated_image_1796978755036.png';
+import brandnexFacebookImg from '../assets/images/regenerated_image_1796981662415.jpg';
+import shantiSahyogAuditImg from '../assets/images/regenerated_image_1796982569598.png';
 
-import { ServiceItem, EducationItem, ExperienceItem, StatItem, ProjectItem } from '../types';
+import { ServiceItem, EducationItem, ExperienceItem, StatItem, ProjectItem, ExcelSheetData } from '../types';
 
 export const portfolioImages = {
   hero: heroPortrait,
@@ -34,9 +37,12 @@ export const portfolioImages = {
     typingMaster: typingMasterImg,
     coachingInstitute: coachingInstituteImg,
     seoAudit: seoAuditImg,
+    any2DigitalWebsite: any2DigitalWebsiteImg,
     youtubeChannel: ytCreatorChannelImg,
     instagramProfile1: instaVlogProfileImg,
     instagramProfile2: instaCreatorProfileImg,
+    brandnexFacebook: brandnexFacebookImg,
+    shantiSahyogAudit: shantiSahyogAuditImg,
   }
 };
 
@@ -77,8 +83,8 @@ export const statsData: StatItem[] = [
     iconName: "Globe",
   },
   {
-    value: "5+",
-    numericVal: 5,
+    value: "10+",
+    numericVal: 10,
     label: "SEO Audits",
     iconName: "Search",
   },
@@ -261,6 +267,118 @@ export const experienceData: ExperienceItem[] = [
   }
 ];
 
+export const any2DigitalExcelData: ExcelSheetData = {
+  fileName: "Any2Digital_SEO_Audit_Report.xlsx",
+  sheetName: "Audit Findings & Observations",
+  summary: {
+    totalUrls: 22,
+    healthScore: 94,
+    passedChecks: 18,
+    criticalErrorsResolved: 7,
+  },
+  columns: [
+    "Area",
+    "Finding / Observation",
+    "Priority",
+    "Recommended Action",
+    "Status"
+  ],
+  rows: [
+    ["Site Positioning", "Clear digital marketing agency positioning with multiple service offerings.", "Low", "Keep homepage positioning focused on Digital Marketing Agency in India.", "Review"],
+    ["Service Architecture", "Nine major service areas are clearly exposed.", "Low", "Maintain service hierarchy and add sub-services only where unique content/search demand exists.", "Review"],
+    ["Homepage SEO", "Homepage communicates services and commercial proof, but targets many topics simultaneously.", "High", "Use one primary homepage topic and let individual service pages target specific commercial terms.", "Fix"],
+    ["SEO Service Page", "SEO page has substantial service information and tool/process references.", "Medium", "Build supporting SEO subpages and a resource hub.", "Improve"],
+    ["Repeated Testimonials", "Testimonials appear repeatedly across pages.", "High", "Reduce repetition; use a small relevant selection per page and create detailed client case studies.", "Fix"],
+    ["Case Studies", "Campaign metrics and results are available on the site but are not fully developed into dedicated case studies.", "High", "Create detailed case-study pages with client, problem, strategy, period, metrics and methodology.", "Fix"],
+    ["E-E-A-T", "About page provides company/team claims, but stronger author and expert evidence could be added.", "High", "Add team pages, author bios, certifications, professional profiles and stronger company information.", "Improve"],
+    ["Local SEO", "Delhi/India positioning and city references are present.", "Medium", "Create only genuine, unique location pages for strategically important markets.", "Improve"],
+    ["Google Business Profile", "Site uses the term GMB SEO.", "Medium", "Use Google Business Profile SEO as primary terminology, with GMB as a legacy/common term.", "Improve"],
+    ["Internal Linking", "Service links exist, but contextual linking can be stronger.", "High", "Build service → guide → case study → service → conversion pathways.", "Improve"],
+    ["Blog / Content", "Public search did not surface a substantial blog footprint.", "High", "Publish 2–4 strong, expert-led articles per month initially.", "Fix"],
+    ["Keyword Architecture", "Commercial service intent is clear but keyword-to-page mapping should be formalized.", "High", "Map homepage, service, location and informational keywords to dedicated URLs.", "Fix"],
+    ["Meta Titles / Descriptions", "Actual HTML metadata could not be reliably verified in the public crawl.", "Medium", "Verify every important URL and optimize title/meta for search intent and CTR.", "Verify"],
+    ["H1 Strategy", "Homepage H1 is strong marketing copy but not highly keyword-specific.", "Medium", "Consider a keyword-relevant H1 while retaining the marketing hook as supporting copy.", "Improve"],
+    ["Schema", "Schema implementation was not fully verified.", "Medium", "Audit and implement appropriate Organization, LocalBusiness, Service, BreadcrumbList, Article and Person schema.", "Verify"],
+    ["Technical SEO", "Robots.txt, sitemap, canonicals, redirects and indexation need direct technical verification.", "Critical", "Run a crawler and validate against Google Search Console.", "Verify"],
+    ["Core Web Vitals", "Public site claims were not independently verified.", "High", "Test real URLs with PageSpeed Insights, Lighthouse and Search Console.", "Verify"],
+    ["Mobile SEO", "Mobile-first positioning is stated, but actual performance was not independently verified.", "Medium", "Test mobile CWV, scripts, images, fonts, animations and layout shifts.", "Verify"],
+    ["AI / AEO / GEO", "Structured service explanations provide a foundation for AI/search visibility.", "Medium", "Add concise answer sections, FAQs, definitions, original data and citation-worthy content.", "Improve"],
+    ["Testimonials / Proof", "Named testimonials and campaign claims are present.", "High", "Add context such as service, period, industry, methodology and supporting evidence where permitted.", "Improve"],
+    ["Footer / Locations", "Long city/location list is present.", "Medium", "Replace broad lists with a smaller set of genuine location pages.", "Improve"],
+    ["Overall Strategy", "Site has strong commercial foundations but needs more original information and evidence.", "High", "Prioritize case studies, expert content, E-E-A-T, internal linking and technical validation.", "Priority"],
+  ],
+  sheets: [
+    {
+      sheetName: "Audit Findings & Observations",
+      columns: [
+        "Area",
+        "Finding / Observation",
+        "Priority",
+        "Recommended Action",
+        "Status"
+      ],
+      rows: [
+        ["Site Positioning", "Clear digital marketing agency positioning with multiple service offerings.", "Low", "Keep homepage positioning focused on Digital Marketing Agency in India.", "Review"],
+        ["Service Architecture", "Nine major service areas are clearly exposed.", "Low", "Maintain service hierarchy and add sub-services only where unique content/search demand exists.", "Review"],
+        ["Homepage SEO", "Homepage communicates services and commercial proof, but targets many topics simultaneously.", "High", "Use one primary homepage topic and let individual service pages target specific commercial terms.", "Fix"],
+        ["SEO Service Page", "SEO page has substantial service information and tool/process references.", "Medium", "Build supporting SEO subpages and a resource hub.", "Improve"],
+        ["Repeated Testimonials", "Testimonials appear repeatedly across pages.", "High", "Reduce repetition; use a small relevant selection per page and create detailed client case studies.", "Fix"],
+        ["Case Studies", "Campaign metrics and results are available on the site but are not fully developed into dedicated case studies.", "High", "Create detailed case-study pages with client, problem, strategy, period, metrics and methodology.", "Fix"],
+        ["E-E-A-T", "About page provides company/team claims, but stronger author and expert evidence could be added.", "High", "Add team pages, author bios, certifications, professional profiles and stronger company information.", "Improve"],
+        ["Local SEO", "Delhi/India positioning and city references are present.", "Medium", "Create only genuine, unique location pages for strategically important markets.", "Improve"],
+        ["Google Business Profile", "Site uses the term GMB SEO.", "Medium", "Use Google Business Profile SEO as primary terminology, with GMB as a legacy/common term.", "Improve"],
+        ["Internal Linking", "Service links exist, but contextual linking can be stronger.", "High", "Build service → guide → case study → service → conversion pathways.", "Improve"],
+        ["Blog / Content", "Public search did not surface a substantial blog footprint.", "High", "Publish 2–4 strong, expert-led articles per month initially.", "Fix"],
+        ["Keyword Architecture", "Commercial service intent is clear but keyword-to-page mapping should be formalized.", "High", "Map homepage, service, location and informational keywords to dedicated URLs.", "Fix"],
+        ["Meta Titles / Descriptions", "Actual HTML metadata could not be reliably verified in the public crawl.", "Medium", "Verify every important URL and optimize title/meta for search intent and CTR.", "Verify"],
+        ["H1 Strategy", "Homepage H1 is strong marketing copy but not highly keyword-specific.", "Medium", "Consider a keyword-relevant H1 while retaining the marketing hook as supporting copy.", "Improve"],
+        ["Schema", "Schema implementation was not fully verified.", "Medium", "Audit and implement appropriate Organization, LocalBusiness, Service, BreadcrumbList, Article and Person schema.", "Verify"],
+        ["Technical SEO", "Robots.txt, sitemap, canonicals, redirects and indexation need direct technical verification.", "Critical", "Run a crawler and validate against Google Search Console.", "Verify"],
+        ["Core Web Vitals", "Public site claims were not independently verified.", "High", "Test real URLs with PageSpeed Insights, Lighthouse and Search Console.", "Verify"],
+        ["Mobile SEO", "Mobile-first positioning is stated, but actual performance was not independently verified.", "Medium", "Test mobile CWV, scripts, images, fonts, animations and layout shifts.", "Verify"],
+        ["AI / AEO / GEO", "Structured service explanations provide a foundation for AI/search visibility.", "Medium", "Add concise answer sections, FAQs, definitions, original data and citation-worthy content.", "Improve"],
+        ["Testimonials / Proof", "Named testimonials and campaign claims are present.", "High", "Add context such as service, period, industry, methodology and supporting evidence where permitted.", "Improve"],
+        ["Footer / Locations", "Long city/location list is present.", "Medium", "Replace broad lists with a smaller set of genuine location pages.", "Improve"],
+        ["Overall Strategy", "Site has strong commercial foundations but needs more original information and evidence.", "High", "Prioritize case studies, expert content, E-E-A-T, internal linking and technical validation.", "Priority"],
+      ]
+    },
+    {
+      sheetName: "Keyword Architecture",
+      columns: [
+        "Page Type",
+        "Primary Keyword",
+        "Secondary Keywords",
+        "Purpose"
+      ],
+      rows: [
+        ["Homepage", "digital marketing agency in India", "digital marketing company India; performance marketing agency India; digital marketing agency Delhi", "Core commercial positioning"],
+        ["SEO Service", "SEO agency India", "SEO services India; SEO company Delhi", "Commercial SEO intent"],
+        ["Google Ads", "Google Ads agency India", "Google Ads management India; PPC agency India", "Paid search service intent"],
+        ["Meta Ads", "Meta Ads agency India", "Facebook advertising agency India; Instagram advertising agency India", "Paid social service intent"],
+        ["Social Media", "social media marketing agency India", "social media management India", "Social service intent"],
+        ["Location", "digital marketing agency Delhi", "digital marketing agency Gurgaon; digital marketing agency Noida; digital marketing agency Mumbai", "Local commercial intent"],
+        ["Informational", "how much does SEO cost in India", "how long does SEO take; SEO audit checklist; Google Ads vs Meta Ads", "Top-of-funnel traffic and authority"],
+      ]
+    },
+    {
+      sheetName: "Implementation Roadmap",
+      columns: [
+        "Timeline",
+        "Focus",
+        "Tasks",
+        "Priority"
+      ],
+      rows: [
+        ["Days 1–15", "Technical Foundation", "Verify robots.txt, XML sitemap, GSC, GA4, canonicals, redirects, 404s, metadata, H1s, ALT text, schema and Core Web Vitals.", "Critical"],
+        ["Days 16–30", "On-Page Restructuring", "Keyword mapping, homepage optimization, service-page optimization, internal linking, repeated-content cleanup, FAQs and trust signals.", "High"],
+        ["Days 31–60", "Authority Building", "Publish 8–12 high-quality articles and 3–5 detailed case studies.", "High"],
+        ["Days 61–90", "Expansion", "Create selected industry pages, location pages, service subpages, comparison content and AI-search content.", "Medium"],
+        ["Ongoing", "Measurement", "Track impressions, clicks, CTR, positions, conversions, organic leads and indexed pages in Search Console/analytics.", "High"],
+      ]
+    }
+  ]
+};
+
 export const portfolioProjects: ProjectItem[] = [
   // --- WEBSITES (Screenshot 1) ---
   {
@@ -271,6 +389,16 @@ export const portfolioProjects: ProjectItem[] = [
     image: portfolioImages.recentWork.aiHumanizer,
     tags: ["Pilot AI", "AI Detector", "AI Humanizer", "React & Tailwind", "Next.js"],
     link: "https://aihumanizerfree.netlify.app"
+  },
+  {
+    id: "any2digital-website",
+    title: "Brandnex Technologies | AI-Powered Digital Marketing & Tech Agency",
+    category: "Websites",
+    description: "AI-powered digital marketing and technology solutions agency website for Brandnex Technologies (Delhi NCR, India). Showcasing AI-driven marketing, SEO, performance ads, website & app development, AI chatbots, and lead generation automation.",
+    image: portfolioImages.recentWork.any2DigitalWebsite,
+    tags: ["Brandnex Technologies", "AI Marketing", "Web & App Dev", "SEO & Paid Ads", "AI Chatbots"],
+    metrics: "AI-Powered Digital Marketing & Tech Agency • brandnex.tech",
+    link: "https://brandnex.tech/"
   },
   {
     id: "typing-master",
@@ -294,30 +422,95 @@ export const portfolioProjects: ProjectItem[] = [
   // --- SEO AUDITS (Screenshot 2) ---
   {
     id: "seo-audit-1",
-    title: "Technical SEO Site Audit",
+    title: "AI-Powered Digital Marketing agency in Ghaziabad",
     category: "SEO Audits",
-    description: "Complete technical and on-page SEO overhaul solving 150+ crawl bottlenecks, indexing issues, and schema gaps.",
-    image: portfolioImages.recentWork.seoAudit,
-    tags: ["Technical Audit", "Core Web Vitals", "Crawl Error Resolution", "Schema Markup"],
-    metrics: "PageSpeed 96 • +210% Organic Traffic Growth"
+    description: "3-month Google Search Console Performance report (197 clicks, 1.14K impressions, 17.3% avg CTR, 7.5 avg position) paired with a 22-area technical SEO audit and 90-day growth roadmap.",
+    image: "/assets/aistudio/see_a627004b.jpeg",
+    tags: ["GSC Performance PDF", "197 Clicks", "1.14K Impressions", "17.3% Avg CTR", "Avg Pos 7.5"],
+    metrics: "197 Clicks • 1.14K Impressions • 17.3% CTR • Pos 7.5",
+    link: "https://any2digital.com/"
   },
   {
     id: "seo-audit-2",
-    title: "Keyword Growth & Competitor Audit",
+    title: "Shanti Sahyog | Technical & On-Page SEO Audit Report",
     category: "SEO Audits",
-    description: "Strategic content gap analysis, high-intent keyword mapping, and backlink profile optimization.",
-    image: portfolioImages.recentWork.seoAudit,
-    tags: ["Ahrefs", "Google Search Console", "SERP Top 3", "Content Gap"],
-    metrics: "Rank #1 for 18 High-Intent Commercial Keywords"
-  },
-  {
-    id: "seo-audit-3",
-    title: "Local Business & Google Map Pack Audit",
-    category: "SEO Audits",
-    description: "Google Business Profile optimization, local citations cleanup, and review acquisition funnel.",
-    image: portfolioImages.recentWork.seoAudit,
-    tags: ["Local SEO", "Google Map Pack", "Local Citations", "NAP Consistency"],
-    metrics: "+340% Local Calls • #1 Local Pack Position"
+    description: "Comprehensive 4-page SEO Audit Report for Shanti Sahyog (shantisahyog.org — Child Education & Community NGO in Delhi). Covers footer spam-link security cleanup, 10-area SEO scorecard, technical & on-page fixes, E-E-A-T, local SEO, and 90-day roadmap.",
+    image: portfolioImages.recentWork.shantiSahyogAudit,
+    tags: ["Shanti Sahyog", "shantisahyog.org", "SEO Scorecard", "E-E-A-T & Local SEO", "4-Page PDF"],
+    metrics: "10 Audit Areas • 11 Prioritised Actions • 4-Page PDF",
+    link: "https://shantisahyog.org/",
+    pdfUrl: "/assets/aistudio/Shanti_Sahyog_Humanised_SEO_Audit_175aa8e2.pdf",
+    excelData: {
+      fileName: "Shanti_Sahyog_Humanised_SEO_Audit.pdf",
+      sheetName: "SEO Scorecard",
+      summary: {
+        totalUrls: 10,
+        healthScore: 72,
+        passedChecks: 4,
+        criticalErrorsResolved: 11,
+      },
+      columns: [
+        "Area",
+        "Rating",
+        "What We Found"
+      ],
+      rows: [
+        ["Security & site integrity", "Critical", "Unrelated spam links (~25 commercial links) appear in the footer. Needs security scan & clean-up."],
+        ["Title & meta tags", "Good", "Title includes main keyword & location. Meta description still needs confirmation."],
+        ["Heading structure", "Poor", "Multiple top-level H1 headings; some headings do not clearly describe the section."],
+        ["Image optimisation", "Fair", "Some image filenames used as alt text; several images missing alt attributes."],
+        ["Content quality", "Good", "Organisation mission, SDG links and programme descriptions are clear."],
+        ["Content accuracy & polish", "Poor", "Placeholder text ('Team Name', 'Review Text') and grammar errors visible on live site."],
+        ["Internal linking", "Fair", "Homepage links to few inner pages; some internal links still use HTTP instead of HTTPS."],
+        ["Trust and E-E-A-T", "Good", "Mentions NGO registrations, 80G tax benefits, audited accounts and named team members."],
+        ["Local SEO", "Fair", "Kalkaji New Delhi address & phone numbers listed, but structured local schema not confirmed."],
+        ["Technical: speed, sitemap & schema", "Not assessed", "Check via PageSpeed Insights, Search Console and Screaming Frog crawl."]
+      ],
+      sheets: [
+        {
+          sheetName: "SEO Scorecard",
+          columns: ["Area", "Rating", "What We Found"],
+          rows: [
+            ["Security & site integrity", "Critical", "Unrelated spam links (~25 commercial links) appear in the footer. Needs security scan & clean-up."],
+            ["Title & meta tags", "Good", "Title includes main keyword & location. Meta description still needs confirmation."],
+            ["Heading structure", "Poor", "Multiple top-level H1 headings; some headings do not clearly describe the section."],
+            ["Image optimisation", "Fair", "Some image filenames used as alt text; several images missing alt attributes."],
+            ["Content quality", "Good", "Organisation mission, SDG links and programme descriptions are clear."],
+            ["Content accuracy & polish", "Poor", "Placeholder text ('Team Name', 'Review Text') and grammar errors visible on live site."],
+            ["Internal linking", "Fair", "Homepage links to few inner pages; some internal links still use HTTP instead of HTTPS."],
+            ["Trust and E-E-A-T", "Good", "Mentions NGO registrations, 80G tax benefits, audited accounts and named team members."],
+            ["Local SEO", "Fair", "Kalkaji New Delhi address & phone numbers listed, but structured local schema not confirmed."],
+            ["Technical: speed, sitemap & schema", "Not assessed", "Check via PageSpeed Insights, Search Console and Screaming Frog crawl."]
+          ]
+        },
+        {
+          sheetName: "Prioritised Recommendations",
+          columns: ["Priority", "Action", "Impact", "Effort"],
+          rows: [
+            ["1", "Scan for malware, remove injected spam links, reset passwords and update WordPress/plugins.", "Critical", "Low to medium"],
+            ["2", "Remove placeholder text ('Team Name', 'Review Text') and fix spelling/grammar errors.", "High", "Low"],
+            ["3", "Fix heading structure (single H1), descriptive image alt text, and HTTP-to-HTTPS links.", "High", "Low"],
+            ["4", "Add verified impact figures to the 'Lives Impacted' section as crawlable text.", "High", "Low"],
+            ["5", "Write unique 150–160 char meta description and refine page titles.", "Medium", "Low"],
+            ["6", "Run PageSpeed Insights and optimize Elementor render-blocking assets & images.", "High", "Medium"],
+            ["7", "Create or update Google Business Profile for Kalkaji centre and align NAP citations.", "High", "Low"],
+            ["8", "Add Organization / NGO / LocalBusiness schema and verify sitemap + robots.txt.", "Medium", "Low"],
+            ["9", "Create dedicated programme & Tughlakabad location pages with contextual internal links.", "High", "High"],
+            ["10", "Publish dated impact stories, news updates, and current newsletters.", "Medium", "Ongoing"],
+            ["11", "Build relevant backlinks via partners, GuideStar India, NITI Aayog & local news.", "Medium", "Ongoing"]
+          ]
+        },
+        {
+          sheetName: "Suggested Timeline",
+          columns: ["Phase", "Focus & Action Plan"],
+          rows: [
+            ["Days 1–30", "Security clean-up, fix homepage errors, headings & alt text, set up GSC & GBP, add meta descriptions."],
+            ["Days 31–60", "Create dedicated programme pages, publish verified impact figures, improve PageSpeed & add schema."],
+            ["Days 61–90", "Publish regular impact updates, begin outreach for backlinks & news coverage, track rankings & traffic."]
+          ]
+        }
+      ]
+    }
   },
 
   // --- SOCIAL MEDIA PAGES (Screenshot 3) ---
@@ -350,5 +543,15 @@ export const portfolioProjects: ProjectItem[] = [
     tags: ["@khushivedprakash", "Reel Creator", "LSR'27 • Delhi", "59.8K 30-Day Views"],
     metrics: "59.8K Views in Last 30 Days • 452 Posts • LSR'27",
     link: "https://www.instagram.com/khushivedprakash?stkn=MTh5N3h6c2JicTA5eQ=="
+  },
+  {
+    id: "social-facebook-brandnex",
+    title: "Facebook Page — Brandnex Technologies Pvt. Ltd.",
+    category: "Socia Media Pages",
+    description: "Official Facebook marketing agency page for Brandnex Technologies Pvt. Ltd. (Vaishali, Ghaziabad & Delhi, India) featuring AI-powered digital marketing, website development, branding, SEO, and business automation with 313 followers and 73 posts.",
+    image: portfolioImages.recentWork.brandnexFacebook,
+    tags: ["Facebook Page", "313 Followers", "73 Posts", "Brandnex Technologies", "Ghaziabad • Delhi"],
+    metrics: "313 Followers • 377 Following • 73 Posts",
+    link: "https://brandnex.tech/"
   }
 ];
