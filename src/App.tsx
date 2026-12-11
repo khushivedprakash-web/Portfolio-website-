@@ -33,8 +33,8 @@ export default function App() {
     };
   }, [isContactOpen, isResumeOpen]);
 
-  const handleOpenContact = (presetService?: string) => {
-    setSelectedServiceForContact(presetService);
+  const handleOpenContact = (presetService?: unknown) => {
+    setSelectedServiceForContact(typeof presetService === 'string' ? presetService : undefined);
     setIsContactOpen(true);
   };
 

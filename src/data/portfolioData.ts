@@ -15,6 +15,7 @@ import ytCreatorChannelImg from '../assets/images/yt_creator_channel_17904326214
 import instaVlogProfileImg from '../assets/images/insta_vlog_profile_1790432666745.jpg';
 import instaCreatorProfileImg from '../assets/images/insta_creator_page_1790432643978.jpg';
 import any2DigitalWebsiteImg from '../assets/images/regenerated_image_1796978755036.png';
+import brandnexDentistsLandingImg from '../assets/images/regenerated_image_1796983927931.png';
 import brandnexFacebookImg from '../assets/images/regenerated_image_1796981662415.jpg';
 import shantiSahyogAuditImg from '../assets/images/regenerated_image_1796982569598.png';
 
@@ -38,6 +39,7 @@ export const portfolioImages = {
     coachingInstitute: coachingInstituteImg,
     seoAudit: seoAuditImg,
     any2DigitalWebsite: any2DigitalWebsiteImg,
+    brandnexDentistsLanding: brandnexDentistsLandingImg,
     youtubeChannel: ytCreatorChannelImg,
     instagramProfile1: instaVlogProfileImg,
     instagramProfile2: instaCreatorProfileImg,
@@ -399,6 +401,16 @@ export const portfolioProjects: ProjectItem[] = [
     tags: ["Brandnex Technologies", "AI Marketing", "Web & App Dev", "SEO & Paid Ads", "AI Chatbots"],
     metrics: "AI-Powered Digital Marketing & Tech Agency • brandnex.tech",
     link: "https://brandnex.tech/"
+  },
+  {
+    id: "brandnex-dentists-landing",
+    title: "Landing Page for Dentist Solutions",
+    category: "Websites",
+    description: "Dedicated dental clinic growth landing page for Brandnex Technologies covering Local Dental SEO & Google Business Profile optimization, targeted Google & Meta Ads for implants and aligners, 24/7 AI WhatsApp booking, and ROI tracking.",
+    image: portfolioImages.recentWork.brandnexDentistsLanding,
+    tags: ["Dental Marketing", "Local Dental SEO", "Google & Meta Ads", "AI Booking Bot", "Lead Tracking"],
+    metrics: "Dental Clinic Growth Landing Page • brandnex.tech",
+    link: "https://brandnex.tech/digital-marketing-services-for-dentists/"
   },
   {
     id: "typing-master",

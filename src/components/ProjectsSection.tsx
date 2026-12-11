@@ -48,7 +48,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   title: defaultMatch.title,
                   excelData: defaultMatch.excelData,
                   pdfUrl: defaultMatch.pdfUrl,
-                  image: (p.id.startsWith('social-') || ((p.id === 'any2digital-website' || p.id.startsWith('seo-audit-')) && !p.image?.startsWith('data:')) || !p.image) ? defaultMatch.image : p.image,
+                  image: (p.id.startsWith('social-') || ((p.id === 'any2digital-website' || p.id === 'brandnex-dentists-landing' || p.id.startsWith('seo-audit-')) && !p.image?.startsWith('data:')) || !p.image) ? defaultMatch.image : p.image,
                   link: defaultMatch.link || p.link,
                   description: defaultMatch.description,
                   metrics: defaultMatch.metrics,

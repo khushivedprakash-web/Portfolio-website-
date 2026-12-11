@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { X, Send, CheckCircle2, MessageSquare, Mail, Loader2 } from 'lucide-react';
+import { X, Send, CheckCircle2, MessageSquare, Mail, Loader2, ExternalLink } from 'lucide-react';
 import { personalInfo, servicesData, portfolioImages } from '../data/portfolioData';
+import {
+  ENQUIRY_RECIPIENT_EMAIL,
+  buildGmailComposeUrl,
+  buildMailtoUrl,
+  sendEnquiryToGmail,
+} from '../utils/sendEnquiry';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -8,11 +14,13 @@ interface ContactModalProps {
   presetService?: string;
 }
 
+const DEFAULT_SERVICE = 'WordPress Website Design';
+
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, presetService }) => {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
-    service: presetService || 'WordPress Website Design',
+    service: presetService || DEFAULT_SERVICE,
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -22,8 +30,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
   useEffect(() => {
     if (presetService) {
       setFormState((prev) => ({ ...prev, service: presetService }));
+    } else {
+      setFormState((prev) => ({ ...prev, service: DEFAULT_SERVICE }));
     }
-  }, [presetService]);
+  }, [presetService, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -38,51 +48,49 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
 
   if (!isOpen) return null;
 
-  const buildMailtoUrl = () => {
-    const subject = encodeURIComponent(`Portfolio Inquiry: ${formState.service} — ${formState.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formState.name}\nEmail: ${formState.email}\nService: ${formState.service}\n\nMessage:\n${formState.message}`
-    );
-    return `mailto:khushivedprakash@gmail.com?subject=${subject}&body=${body}`;
-  };
+  const extraPresetOption =
+    formState.service &&
+    !servicesData.some((s) => s.title === formState.service) &&
+    formState.service !== 'Best Digital Marketing Services for Dentists - Brandnex Technologies' &&
+    formState.service !== 'General Consultation'
+      ? formState.service
+      : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message || isSending) return;
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim() || isSending) return;
 
     setIsSending(true);
     setSendError(null);
 
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/khushivedprakash@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          service: formState.service,
-          message: formState.message,
-          _subject: `New Portfolio Inquiry: ${formState.service} from ${formState.name}`,
-          _replyto: formState.email,
-          _template: 'table',
-        }),
-      });
+    const payload = {
+      ...formState,
+      source: 'Quick Connect Modal',
+    };
 
-      if (!response.ok) {
-        throw new Error('Failed to send automatically');
-      }
-
-      setSubmitted(true);
-    } catch {
-      setSendError('Could not auto-dispatch right now. Opening your email app to send directly to khushivedprakash@gmail.com.');
-      window.location.href = buildMailtoUrl();
-      setSubmitted(true);
-    } finally {
-      setIsSending(false);
+    const result = await sendEnquiryToGmail(payload);
+    if (!result.autoSent) {
+      setSendError(
+        result.errorMessage ||
+          `Could not auto-dispatch right now. Use Gmail or your email app below to send directly to ${ENQUIRY_RECIPIENT_EMAIL}.`
+      );
+      window.location.href = buildMailtoUrl(payload);
     }
+
+    setSubmitted(true);
+    setIsSending(false);
+  };
+
+  const resetAndClose = () => {
+    setSubmitted(false);
+    setSendError(null);
+    setFormState({
+      name: '',
+      email: '',
+      service: presetService || DEFAULT_SERVICE,
+      message: '',
+    });
+    onClose();
   };
 
   return (
@@ -96,7 +104,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
         className="relative w-full max-w-lg rounded-3xl bg-[#14062a] border border-purple-700/50 p-6 sm:p-8 shadow-2xl shadow-purple-950 overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Prominent Cross Button to leave current screen */}
         <button
           id="close-connect-modal-btn"
           onClick={onClose}
@@ -117,7 +124,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
           </div>
           <div>
             <span className="text-xs font-bold text-pink-400 uppercase tracking-widest block">
-              Let's Collaborate
+              Direct To Gmail
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
               Connect with Khushi
@@ -130,30 +137,37 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
             <div className="w-12 h-12 rounded-full bg-pink-500/20 text-pink-400 mx-auto flex items-center justify-center mb-3">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h4 className="text-lg font-bold text-white mb-1">Inquiry Sent to Gmail!</h4>
+            <h4 className="text-lg font-bold text-white mb-1">Enquiry Routed to Gmail</h4>
             <p className="text-xs text-neutral-300 mb-3">
-              Thank you {formState.name}! Your inquiry has been forwarded to <span className="text-pink-300 font-semibold">khushivedprakash@gmail.com</span>. Khushi will reply to <span className="text-white font-semibold">{formState.email}</span> shortly.
+              Thank you {formState.name}! Your enquiry for{' '}
+              <span className="text-white font-semibold">{formState.service}</span> is addressed to{' '}
+              <span className="text-pink-300 font-semibold">{ENQUIRY_RECIPIENT_EMAIL}</span>. Khushi will reply to{' '}
+              <span className="text-white font-semibold">{formState.email}</span> shortly.
             </p>
             {sendError && (
               <p className="text-[11px] text-amber-300 mb-3">{sendError}</p>
             )}
             <div className="flex flex-wrap items-center justify-center gap-2">
               <a
-                href={buildMailtoUrl()}
+                href={buildGmailComposeUrl({ ...formState, source: 'Quick Connect Modal' })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-full text-xs font-semibold bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-700/60 flex items-center gap-1.5 transition-all"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-pink-300" />
+                <span>Open in Gmail</span>
+              </a>
+              <a
+                href={buildMailtoUrl({ ...formState, source: 'Quick Connect Modal' })}
                 className="px-4 py-2 rounded-full text-xs font-semibold bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-700/60 flex items-center gap-1.5 transition-all"
               >
                 <Mail className="w-3.5 h-3.5 text-pink-300" />
-                <span>Send via Gmail App</span>
+                <span>Email App</span>
               </a>
               <button
                 type="button"
                 id="close-contact-success-btn"
-                onClick={() => {
-                  setSubmitted(false);
-                  setSendError(null);
-                  setFormState({ name: '', email: '', service: presetService || 'WordPress Website Design', message: '' });
-                  onClose();
-                }}
+                onClick={resetAndClose}
                 className="px-6 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-white flex items-center justify-center gap-2 active:scale-95 cursor-pointer shadow-lg hover:from-pink-500 hover:to-purple-500 transition-all"
               >
                 <X className="w-4 h-4" />
@@ -200,6 +214,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 onChange={(e) => setFormState({ ...formState, service: e.target.value })}
                 className="w-full px-4 py-2.5 rounded-xl bg-[#1b0a36] border border-purple-800/60 focus:border-pink-500 focus:outline-none text-white text-sm"
               >
+                {extraPresetOption && (
+                  <option value={extraPresetOption}>{extraPresetOption}</option>
+                )}
+                <option value="Best Digital Marketing Services for Dentists - Brandnex Technologies">
+                  Best Digital Marketing Services for Dentists - Brandnex Technologies
+                </option>
                 {servicesData.map((s) => (
                   <option key={s.id} value={s.title}>{s.title}</option>
                 ))}
@@ -244,29 +264,27 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    <span>Submit Inquiry</span>
+                    <span>Submit Enquiry</span>
                   </>
                 )}
               </button>
             </div>
 
-            <div className="pt-3 border-t border-purple-900/40 flex items-center justify-center gap-4 text-xs text-purple-300">
+            <div className="pt-3 border-t border-purple-900/40 flex flex-wrap items-center justify-center gap-3 text-xs text-purple-300">
               <a
-                href={`mailto:${personalInfo.email}`}
+                href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}`}
                 className="flex items-center gap-1 hover:text-white transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-pink-400" />
-                <span>{personalInfo.email}</span>
+                <span>Sent directly to {ENQUIRY_RECIPIENT_EMAIL}</span>
               </a>
               <span>•</span>
               <a
-                href="https://wa.me/?text=Hi%20Khushi,%20I%20saw%20your%20portfolio%20and%20want%20to%20collaborate!"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1 hover:text-emerald-300 text-emerald-400 transition-colors"
+                href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}?subject=${encodeURIComponent('Quick Portfolio Enquiry')}`}
+                className="flex items-center gap-1 hover:text-pink-300 text-pink-300/90 transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>WhatsApp</span>
+                <span>Direct Email</span>
               </a>
             </div>
           </form>

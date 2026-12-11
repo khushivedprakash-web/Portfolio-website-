@@ -1,67 +1,78 @@
-import React, { useState } from 'react';
-import { Mail, MapPin, Send, CheckCircle2, Youtube, Instagram, Facebook, Linkedin, X, Loader2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Mail, MapPin, Send, CheckCircle2, Youtube, Instagram, Facebook, Linkedin, X, Loader2, ExternalLink } from 'lucide-react';
 import { personalInfo, servicesData } from '../data/portfolioData';
+import {
+  ENQUIRY_RECIPIENT_EMAIL,
+  buildGmailComposeUrl,
+  buildMailtoUrl,
+  sendEnquiryToGmail,
+} from '../utils/sendEnquiry';
 
 interface ContactSectionProps {
   presetService?: string;
 }
 
+const DEFAULT_SERVICE = 'WordPress Website Design';
+
 export const ContactSection: React.FC<ContactSectionProps> = ({ presetService }) => {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
-    service: presetService || 'WordPress Website Design',
+    service: presetService || DEFAULT_SERVICE,
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
 
-  const buildMailtoUrl = () => {
-    const subject = encodeURIComponent(`Portfolio Inquiry: ${formState.service} — ${formState.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formState.name}\nEmail: ${formState.email}\nService: ${formState.service}\n\nMessage:\n${formState.message}`
-    );
-    return `mailto:khushivedprakash@gmail.com?subject=${subject}&body=${body}`;
-  };
+  useEffect(() => {
+    if (presetService) {
+      setFormState((prev) => ({ ...prev, service: presetService }));
+    }
+  }, [presetService]);
+
+  const extraPresetOption =
+    formState.service &&
+    !servicesData.some((s) => s.title === formState.service) &&
+    formState.service !== 'Best Digital Marketing Services for Dentists - Brandnex Technologies' &&
+    formState.service !== 'Custom Project Consultation'
+      ? formState.service
+      : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message || isSending) return;
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim() || isSending) return;
 
     setIsSending(true);
     setSendError(null);
 
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/khushivedprakash@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          service: formState.service,
-          message: formState.message,
-          _subject: `New Portfolio Inquiry: ${formState.service} from ${formState.name}`,
-          _replyto: formState.email,
-          _template: 'table',
-        }),
-      });
+    const payload = {
+      ...formState,
+      source: 'Footer Contact Section',
+    };
 
-      if (!response.ok) {
-        throw new Error('Failed to send automatically');
-      }
-
-      setSubmitted(true);
-    } catch {
-      setSendError('Could not auto-dispatch right now. Opening your email app to send directly to khushivedprakash@gmail.com.');
-      window.location.href = buildMailtoUrl();
-      setSubmitted(true);
-    } finally {
-      setIsSending(false);
+    const result = await sendEnquiryToGmail(payload);
+    if (!result.autoSent) {
+      setSendError(
+        result.errorMessage ||
+          `Could not auto-dispatch right now. Use Gmail or your email app below to send directly to ${ENQUIRY_RECIPIENT_EMAIL}.`
+      );
+      window.location.href = buildMailtoUrl(payload);
     }
+
+    setSubmitted(true);
+    setIsSending(false);
+  };
+
+  const resetForm = () => {
+    setSubmitted(false);
+    setSendError(null);
+    setFormState({
+      name: '',
+      email: '',
+      service: presetService || DEFAULT_SERVICE,
+      message: '',
+    });
   };
 
   return (
@@ -86,7 +97,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
             Connect With Me
           </h2>
           <p className="mt-4 text-base sm:text-lg text-purple-200/80">
-            Have a project in mind or need expert marketing & website direction? Leave a message or reach out directly.
+            Have a project in mind or need expert marketing &amp; website direction? Leave a message or reach out directly at{' '}
+            <a
+              href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}`}
+              className="text-pink-300 hover:text-pink-200 underline underline-offset-4"
+            >
+              {ENQUIRY_RECIPIENT_EMAIL}
+            </a>.
           </p>
         </div>
 
@@ -102,7 +119,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
               <div className="space-y-6">
                 {/* Email Item */}
                 <a
-                  href={`mailto:${personalInfo.email}`}
+                  href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}`}
                   id="contact-email-link"
                   className="flex items-start gap-4 p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 hover:border-pink-500/50 transition-colors group"
                 >
@@ -114,10 +131,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                       Email Address
                     </p>
                     <p className="text-sm sm:text-base font-bold text-white group-hover:text-pink-300 transition-colors break-all">
-                      {personalInfo.email}
+                      {ENQUIRY_RECIPIENT_EMAIL}
                     </p>
                     <p className="text-xs text-neutral-400 mt-0.5">
-                      Fast response within 12 hours
+                      Every enquiry goes directly to this inbox
                     </p>
                   </div>
                 </a>
@@ -192,10 +209,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
           <div className="lg:col-span-7">
             <div className="rounded-3xl bg-[#130628]/90 border border-purple-800/40 p-6 sm:p-10 shadow-2xl shadow-purple-950/50">
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                Send a Message
+                Send an Enquiry
               </h3>
               <p className="text-sm text-purple-200/80 mb-8">
-                Fill in your project specifications and let's craft something exceptional.
+                Fill in your project specifications — all enquiries are delivered to {ENQUIRY_RECIPIENT_EMAIL}.
               </p>
 
               {submitted ? (
@@ -203,13 +220,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                   id="contact-form-success-banner"
                   className="relative p-8 rounded-2xl bg-gradient-to-br from-purple-950/90 to-pink-950/80 border border-pink-500/50 text-center animate-in fade-in zoom-in-95 duration-300 overflow-hidden"
                 >
-                  {/* Prominent Cross Button to leave current screen */}
                   <button
                     id="close-contact-success-screen-btn"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormState({ name: '', email: '', service: 'WordPress Website Design', message: '' });
-                    }}
+                    onClick={resetForm}
                     className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full flex items-center justify-center bg-black/85 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
                     aria-label="Close success screen"
                     title="Close (Esc)"
@@ -224,39 +237,36 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     Thank You, {formState.name}!
                   </h4>
                   <p className="text-sm text-neutral-300 max-w-md mx-auto mb-4">
-                    Your inquiry for <strong className="text-pink-300">{formState.service}</strong> has been sent to <span className="text-pink-300 font-semibold">khushivedprakash@gmail.com</span>. Khushi will respond to <span className="text-white underline">{formState.email}</span> shortly.
+                    Your enquiry for <strong className="text-pink-300">{formState.service}</strong> has been sent to{' '}
+                    <span className="text-pink-300 font-semibold">{ENQUIRY_RECIPIENT_EMAIL}</span>. Khushi will respond to{' '}
+                    <span className="text-white underline">{formState.email}</span> shortly.
                   </p>
                   {sendError && (
                     <p className="text-xs text-amber-300 max-w-md mx-auto mb-4">{sendError}</p>
                   )}
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
                     <a
-                      href={buildMailtoUrl()}
+                      href={buildGmailComposeUrl({ ...formState, source: 'Footer Contact Section' })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-purple-100 bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <ExternalLink className="w-4 h-4 text-pink-300" />
+                      <span>Open in Gmail</span>
+                    </a>
+                    <a
+                      href={buildMailtoUrl({ ...formState, source: 'Footer Contact Section' })}
                       className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-purple-100 bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 transition-all flex items-center justify-center gap-1.5"
                     >
                       <Mail className="w-4 h-4 text-pink-300" />
-                      <span>Open in Email App</span>
+                      <span>Open Email App</span>
                     </a>
                     <button
-                      onClick={() => {
-                        setSubmitted(false);
-                        setSendError(null);
-                        setFormState({ name: '', email: '', service: 'WordPress Website Design', message: '' });
-                      }}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-purple-200 hover:text-white bg-purple-900/80 hover:bg-pink-600 border border-purple-700/60 transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                    >
-                      <X className="w-4 h-4 text-pink-300" />
-                      <span>Close Screen</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setSubmitted(false);
-                        setSendError(null);
-                        setFormState({ name: '', email: '', service: 'WordPress Website Design', message: '' });
-                      }}
+                      type="button"
+                      onClick={resetForm}
                       className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs font-bold bg-pink-600 hover:bg-pink-500 text-white transition-colors cursor-pointer active:scale-95 shadow-lg"
                     >
-                      Send Another Message
+                      Send Another Enquiry
                     </button>
                   </div>
                 </div>
@@ -273,7 +283,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                         required
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                        placeholder="John Doe"
+                        placeholder="Your full name"
                         className="w-full px-4 py-3 rounded-xl bg-purple-950/40 border border-purple-800/60 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 text-white placeholder-purple-400/50 text-sm transition-colors"
                       />
                     </div>
@@ -288,7 +298,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                         required
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                        placeholder="john@example.com"
+                        placeholder="you@example.com"
                         className="w-full px-4 py-3 rounded-xl bg-purple-950/40 border border-purple-800/60 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 text-white placeholder-purple-400/50 text-sm transition-colors"
                       />
                     </div>
@@ -304,6 +314,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                       onChange={(e) => setFormState({ ...formState, service: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#1b0a36] border border-purple-800/60 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 text-white text-sm transition-colors"
                     >
+                      {extraPresetOption && (
+                        <option value={extraPresetOption}>{extraPresetOption}</option>
+                      )}
+                      <option value="Best Digital Marketing Services for Dentists - Brandnex Technologies">
+                        Best Digital Marketing Services for Dentists - Brandnex Technologies
+                      </option>
                       {servicesData.map((s) => (
                         <option key={s.id} value={s.title}>
                           {s.title}
@@ -315,7 +331,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
 
                   <div>
                     <label htmlFor="contact-message-input" className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-2">
-                      Project Details & Goals *
+                      Project Details &amp; Goals *
                     </label>
                     <textarea
                       id="contact-message-input"
@@ -342,7 +358,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     ) : (
                       <>
                         <Send className="w-5 h-5" />
-                        <span>Send Inquiry</span>
+                        <span>Send Enquiry to {ENQUIRY_RECIPIENT_EMAIL}</span>
                       </>
                     )}
                   </button>
