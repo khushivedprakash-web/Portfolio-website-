@@ -78,15 +78,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
   return (
     <section
       id="contact"
-      className="relative py-24 bg-[#0a0316] text-white overflow-hidden border-t border-purple-900/30"
+      className="relative py-24 bg-gradient-to-b from-[#092B2B]/60 via-[#061A1B] to-[#050B0D] text-white overflow-hidden border-t border-[#063C38]"
     >
+      {/* Subtle emerald glow */}
+      <div className="absolute bottom-0 left-1/4 w-[500px] h-[300px] bg-[#063C38]/35 blur-[130px] pointer-events-none rounded-full" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span
             id="contact-sublabel"
-            className="text-sm font-extrabold tracking-widest text-purple-300 uppercase inline-block mb-3"
+            className="text-sm font-extrabold tracking-widest text-[#D7FF4F] uppercase inline-block mb-3"
           >
             LET'S WORK TOGETHER
           </span>
@@ -96,11 +99,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
           >
             Connect With Me
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-purple-200/80">
+          <p className="mt-4 text-base sm:text-lg text-[#A6ADAD]">
             Have a project in mind or need expert marketing &amp; website direction? Leave a message or reach out directly at{' '}
             <a
               href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}`}
-              className="text-pink-300 hover:text-pink-200 underline underline-offset-4"
+              className="text-[#D7FF4F] hover:text-white underline underline-offset-4 transition-colors"
             >
               {ENQUIRY_RECIPIENT_EMAIL}
             </a>.
@@ -111,7 +114,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
           
           {/* Left Column: Direct Info & Social Channels */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-[#130628]/90 border border-purple-800/40 p-6 sm:p-8 shadow-xl shadow-purple-950/40">
+            <div className="rounded-3xl bg-[#050B0D]/90 border border-[#063C38] p-6 sm:p-8 shadow-2xl shadow-black/50">
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-6">
                 Direct Contact Information
               </h3>
@@ -121,37 +124,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                 <a
                   href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}`}
                   id="contact-email-link"
-                  className="flex items-start gap-4 p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 hover:border-pink-500/50 transition-colors group"
+                  className="flex items-start gap-4 p-4 rounded-2xl bg-[#092B2B]/55 border border-[#063C38] hover:border-[#D7FF4F]/60 transition-colors group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-pink-900/50 border border-pink-500/40 flex items-center justify-center text-pink-300 shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-[#063C38] border border-[#D7FF4F]/30 flex items-center justify-center text-[#D7FF4F] shrink-0 group-hover:scale-105 transition-transform">
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-purple-300 uppercase tracking-wider">
+                    <p className="text-xs font-semibold text-[#D7FF4F] uppercase tracking-wider">
                       Email Address
                     </p>
-                    <p className="text-sm sm:text-base font-bold text-white group-hover:text-pink-300 transition-colors break-all">
+                    <p className="text-sm sm:text-base font-bold text-white group-hover:text-[#D7FF4F] transition-colors break-all">
                       {ENQUIRY_RECIPIENT_EMAIL}
                     </p>
-                    <p className="text-xs text-neutral-400 mt-0.5">
+                    <p className="text-xs text-[#A6ADAD] mt-0.5">
                       Every enquiry goes directly to this inbox
                     </p>
                   </div>
                 </a>
 
                 {/* Location Item */}
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-900/50 border border-indigo-500/40 flex items-center justify-center text-indigo-300 shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-[#092B2B]/55 border border-[#063C38]">
+                  <div className="w-12 h-12 rounded-xl bg-[#063C38] border border-[#D7FF4F]/30 flex items-center justify-center text-[#D7FF4F] shrink-0">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-purple-300 uppercase tracking-wider">
+                    <p className="text-xs font-semibold text-[#D7FF4F] uppercase tracking-wider">
                       Base Location
                     </p>
                     <p className="text-sm sm:text-base font-bold text-white">
                       {personalInfo.location}
                     </p>
-                    <p className="text-xs text-neutral-400 mt-0.5">
+                    <p className="text-xs text-[#A6ADAD] mt-0.5">
                       Available worldwide for remote projects
                     </p>
                   </div>
@@ -159,8 +162,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
               </div>
 
               {/* Social Channels List */}
-              <div className="pt-8 mt-8 border-t border-purple-900/40">
-                <p className="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-4">
+              <div className="pt-8 mt-8 border-t border-[#063C38]">
+                <p className="text-xs font-semibold text-[#D7FF4F] uppercase tracking-wider mb-4">
                   Follow on Social Media
                 </p>
                 <div className="flex items-center gap-3">
@@ -168,7 +171,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     href={personalInfo.socials.facebook}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-10 h-10 rounded-full bg-purple-950 border border-purple-800 text-purple-200 hover:text-white hover:bg-pink-600 hover:border-pink-500 flex items-center justify-center transition-all duration-200"
+                    className="w-10 h-10 rounded-full bg-[#092B2B] border border-[#063C38] text-white hover:text-[#050B0D] hover:bg-[#D7FF4F] hover:border-[#D7FF4F] flex items-center justify-center transition-all duration-200"
                     aria-label="Facebook"
                   >
                     <Facebook className="w-4 h-4" />
@@ -177,7 +180,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     href={personalInfo.socials.youtube}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-10 h-10 rounded-full bg-purple-950 border border-purple-800 text-purple-200 hover:text-white hover:bg-pink-600 hover:border-pink-500 flex items-center justify-center transition-all duration-200"
+                    className="w-10 h-10 rounded-full bg-[#092B2B] border border-[#063C38] text-white hover:text-[#050B0D] hover:bg-[#D7FF4F] hover:border-[#D7FF4F] flex items-center justify-center transition-all duration-200"
                     aria-label="YouTube"
                   >
                     <Youtube className="w-4 h-4" />
@@ -186,7 +189,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     href={personalInfo.socials.instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-10 h-10 rounded-full bg-purple-950 border border-purple-800 text-purple-200 hover:text-white hover:bg-pink-600 hover:border-pink-500 flex items-center justify-center transition-all duration-200"
+                    className="w-10 h-10 rounded-full bg-[#092B2B] border border-[#063C38] text-white hover:text-[#050B0D] hover:bg-[#D7FF4F] hover:border-[#D7FF4F] flex items-center justify-center transition-all duration-200"
                     aria-label="Instagram"
                   >
                     <Instagram className="w-4 h-4" />
@@ -195,7 +198,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     href={personalInfo.socials.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-10 h-10 rounded-full bg-purple-950 border border-purple-800 text-purple-200 hover:text-white hover:bg-pink-600 hover:border-pink-500 flex items-center justify-center transition-all duration-200"
+                    className="w-10 h-10 rounded-full bg-[#092B2B] border border-[#063C38] text-white hover:text-[#050B0D] hover:bg-[#D7FF4F] hover:border-[#D7FF4F] flex items-center justify-center transition-all duration-200"
                     aria-label="LinkedIn"
                   >
                     <Linkedin className="w-4 h-4" />
@@ -207,38 +210,38 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
 
           {/* Right Column: Interactive Send Message Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#130628]/90 border border-purple-800/40 p-6 sm:p-10 shadow-2xl shadow-purple-950/50">
+            <div className="rounded-3xl bg-[#050B0D]/90 border border-[#063C38] p-6 sm:p-10 shadow-2xl shadow-black/50">
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
                 Send an Enquiry
               </h3>
-              <p className="text-sm text-purple-200/80 mb-8">
+              <p className="text-sm text-[#A6ADAD] mb-8">
                 Fill in your project specifications — all enquiries are delivered to {ENQUIRY_RECIPIENT_EMAIL}.
               </p>
 
               {submitted ? (
                 <div
                   id="contact-form-success-banner"
-                  className="relative p-8 rounded-2xl bg-gradient-to-br from-purple-950/90 to-pink-950/80 border border-pink-500/50 text-center animate-in fade-in zoom-in-95 duration-300 overflow-hidden"
+                  className="relative p-8 rounded-2xl bg-gradient-to-br from-[#092B2B] to-[#063C38] border border-[#D7FF4F]/40 text-center animate-in fade-in zoom-in-95 duration-300 overflow-hidden"
                 >
                   <button
                     id="close-contact-success-screen-btn"
                     onClick={resetForm}
-                    className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full flex items-center justify-center bg-black/85 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
+                    className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full flex items-center justify-center bg-[#050B0D] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/25 hover:border-[#D7FF4F] shadow-xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
                     aria-label="Close success screen"
                     title="Close (Esc)"
                   >
-                    <X className="w-5 h-5 text-purple-100 group-hover:text-white transition-colors" />
+                    <X className="w-5 h-5 transition-colors" />
                   </button>
 
-                  <div className="w-16 h-16 rounded-full bg-pink-500/20 text-pink-400 mx-auto flex items-center justify-center mb-4">
+                  <div className="w-16 h-16 rounded-full bg-[#D7FF4F]/15 text-[#D7FF4F] mx-auto flex items-center justify-center mb-4">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h4 className="text-xl font-bold text-white mb-2">
                     Thank You, {formState.name}!
                   </h4>
-                  <p className="text-sm text-neutral-300 max-w-md mx-auto mb-4">
-                    Your enquiry for <strong className="text-pink-300">{formState.service}</strong> has been sent to{' '}
-                    <span className="text-pink-300 font-semibold">{ENQUIRY_RECIPIENT_EMAIL}</span>. Khushi will respond to{' '}
+                  <p className="text-sm text-[#A6ADAD] max-w-md mx-auto mb-4">
+                    Your enquiry for <strong className="text-white">{formState.service}</strong> has been sent to{' '}
+                    <span className="text-[#D7FF4F] font-semibold">{ENQUIRY_RECIPIENT_EMAIL}</span>. Khushi will respond to{' '}
                     <span className="text-white underline">{formState.email}</span> shortly.
                   </p>
                   {sendError && (
@@ -249,22 +252,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                       href={buildGmailComposeUrl({ ...formState, source: 'Footer Contact Section' })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-purple-100 bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 transition-all flex items-center justify-center gap-1.5"
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-[#050B0D] hover:bg-[#092B2B] border border-white/25 hover:border-[#D7FF4F] transition-all flex items-center justify-center gap-1.5"
                     >
-                      <ExternalLink className="w-4 h-4 text-pink-300" />
+                      <ExternalLink className="w-4 h-4 text-[#D7FF4F]" />
                       <span>Open in Gmail</span>
                     </a>
                     <a
                       href={buildMailtoUrl({ ...formState, source: 'Footer Contact Section' })}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-purple-100 bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 transition-all flex items-center justify-center gap-1.5"
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-[#050B0D] hover:bg-[#092B2B] border border-white/25 hover:border-[#D7FF4F] transition-all flex items-center justify-center gap-1.5"
                     >
-                      <Mail className="w-4 h-4 text-pink-300" />
+                      <Mail className="w-4 h-4 text-[#D7FF4F]" />
                       <span>Open Email App</span>
                     </a>
                     <button
                       type="button"
                       onClick={resetForm}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs font-bold bg-pink-600 hover:bg-pink-500 text-white transition-colors cursor-pointer active:scale-95 shadow-lg"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs font-bold bg-[#D7FF4F] hover:bg-[#c5f035] text-[#050B0D] transition-colors cursor-pointer active:scale-95 shadow-lg"
                     >
                       Send Another Enquiry
                     </button>
@@ -274,7 +277,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                 <form id="contact-inquiry-form" onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="contact-name-input" className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-name-input" className="block text-xs font-semibold text-white uppercase tracking-wider mb-2">
                         Your Full Name *
                       </label>
                       <input
@@ -284,12 +287,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                         placeholder="Your full name"
-                        className="w-full px-4 py-3 rounded-xl bg-purple-950/40 border border-purple-800/60 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 text-white placeholder-purple-400/50 text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#092B2B]/50 border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none focus:ring-1 focus:ring-[#D7FF4F] text-white placeholder-[#A6ADAD]/60 text-sm transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email-input" className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-email-input" className="block text-xs font-semibold text-white uppercase tracking-wider mb-2">
                         Email Address *
                       </label>
                       <input
@@ -299,20 +302,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                         placeholder="you@example.com"
-                        className="w-full px-4 py-3 rounded-xl bg-purple-950/40 border border-purple-800/60 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 text-white placeholder-purple-400/50 text-sm transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#092B2B]/50 border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none focus:ring-1 focus:ring-[#D7FF4F] text-white placeholder-[#A6ADAD]/60 text-sm transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-service-select" className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-2">
+                    <label htmlFor="contact-service-select" className="block text-xs font-semibold text-white uppercase tracking-wider mb-2">
                       Service of Interest
                     </label>
                     <select
                       id="contact-service-select"
                       value={formState.service}
                       onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#1b0a36] border border-purple-800/60 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 text-white text-sm transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#092B2B] border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none focus:ring-1 focus:ring-[#D7FF4F] text-white text-sm transition-colors"
                     >
                       {extraPresetOption && (
                         <option value={extraPresetOption}>{extraPresetOption}</option>
@@ -330,7 +333,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message-input" className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-2">
+                    <label htmlFor="contact-message-input" className="block text-xs font-semibold text-white uppercase tracking-wider mb-2">
                       Project Details &amp; Goals *
                     </label>
                     <textarea
@@ -340,7 +343,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                       placeholder="Describe what you are looking to accomplish, your timeline, or any specific requirements..."
-                      className="w-full px-4 py-3 rounded-xl bg-purple-950/40 border border-purple-800/60 focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 text-white placeholder-purple-400/50 text-sm transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#092B2B]/50 border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none focus:ring-1 focus:ring-[#D7FF4F] text-white placeholder-[#A6ADAD]/60 text-sm transition-colors resize-none"
                     />
                   </div>
 
@@ -348,7 +351,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
                     id="submit-contact-form-btn"
                     type="submit"
                     disabled={isSending}
-                    className="w-full py-4 rounded-xl font-bold text-white text-base bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 disabled:opacity-60 shadow-xl shadow-pink-950/60 hover:shadow-pink-600/40 hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-4 rounded-xl font-bold text-[#050B0D] text-base bg-[#D7FF4F] hover:bg-[#c5f035] disabled:opacity-60 shadow-xl shadow-black/50 hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isSending ? (
                       <>
@@ -370,11 +373,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ presetService })
         </div>
 
         {/* Footer info */}
-        <div className="mt-20 pt-8 border-t border-purple-900/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-300/70">
+        <div className="mt-20 pt-8 border-t border-[#063C38] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A6ADAD]">
           <p>© {new Date().getFullYear()} Khushi Ved Prakash. All rights reserved.</p>
           <p className="flex items-center gap-2">
             <span>Designed for Modern Digital Brands</span>
-            <span>•</span>
+            <span className="text-[#D7FF4F]">•</span>
             <span>Lady Shri Ram College DU</span>
           </p>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Sparkles, X, CheckCircle2, ArrowRight, Camera, Upload, Image as ImageIcon, Crop, FileSpreadsheet, FileText } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Sparkles, X, CheckCircle2, ArrowRight, Upload, Image as ImageIcon, FileSpreadsheet, FileText } from 'lucide-react';
 import { portfolioProjects } from '../data/portfolioData';
 import { ProjectItem, ExcelSheetData } from '../types';
 import { ImageCropperModal } from './ImageCropperModal';
@@ -20,7 +20,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   const [cardViewModes, setCardViewModes] = useState<Record<string, 'image' | 'excel'>>({});
   const [notification, setNotification] = useState<string | null>(null);
 
-  // State for Image Cropper modal
   const [cropperTarget, setCropperTarget] = useState<{
     projectId: string;
     imageUrl: string;
@@ -31,7 +30,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeProjectIdForImageRef = useRef<string | null>(null);
 
-  // Load projects from localStorage or default portfolio
   const [projects, setProjects] = useState<ProjectItem[]>(() => {
     try {
       const saved = localStorage.getItem('khushi_portfolio_projects_v7');
@@ -102,30 +100,25 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProject]);
 
-  // Flash notification timer
   useEffect(() => {
     if (!notification) return;
     const timer = setTimeout(() => setNotification(null), 3000);
     return () => clearTimeout(timer);
   }, [notification]);
 
-  // Tabs matching screenshots
   const tabs: { id: CategoryType; label: string }[] = [
     { id: 'Websites', label: 'Websites' },
     { id: 'SEO Audits', label: 'SEO Audits' },
     { id: 'Socia Media Pages', label: 'Socia Media Pages' },
   ];
 
-  // Projects filtered by current tab
   const tabProjects = projects.filter((p) => p.category === activeTab);
 
-  // Reset carousel index when switching tabs
   const handleTabChange = (tab: CategoryType) => {
     setActiveTab(tab);
     setCurrentIndex(0);
   };
 
-  // Carousel navigation
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? Math.max(0, tabProjects.length - 1) : prev - 1));
   };
@@ -134,25 +127,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     setCurrentIndex((prev) => (prev >= tabProjects.length - 1 ? 0 : prev + 1));
   };
 
-  // Ensure currentIndex is within bounds when tab changes
   useEffect(() => {
     if (currentIndex >= tabProjects.length) {
       setCurrentIndex(0);
     }
   }, [tabProjects.length, currentIndex]);
 
-  // Add new project
-  const handleAddProject = (newProject: ProjectItem) => {
-    const updated = [newProject, ...projects];
-    saveProjects(updated);
-    if (newProject.category === 'Websites' || newProject.category === 'SEO Audits' || newProject.category === 'Socia Media Pages') {
-      setActiveTab(newProject.category as CategoryType);
-    }
-    setCurrentIndex(0);
-    setNotification(`Added "${newProject.title}" with image to ${newProject.category}!`);
-  };
-
-  // Trigger file upload for a specific project
   const triggerImageUploadFor = (projectId: string, e?: React.MouseEvent) => {
     if (e) {
       e.stopPropagation();
@@ -161,7 +141,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     fileInputRef.current?.click();
   };
 
-  // Handle image file input change
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     const projectId = activeProjectIdForImageRef.current;
@@ -186,11 +165,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     };
     reader.readAsDataURL(file);
 
-    // Reset input value so same file can be selected again if needed
     e.target.value = '';
   };
 
-  // Apply crop results from ImageCropperModal
   const handleApplyCrop = (croppedDataUrl: string) => {
     if (!cropperTarget) return;
     const { projectId } = cropperTarget;
@@ -201,32 +178,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     setCropperTarget(null);
   };
 
-  // Reset to original portfolio items
-  const handleResetToDefaults = () => {
-    if (window.confirm('Reset all projects and images back to default showcase?')) {
-      localStorage.removeItem('khushi_portfolio_projects_v2');
-      setProjects(portfolioProjects);
-      setSelectedProject(null);
-      setNotification('Reset portfolio images to default.');
-    }
-  };
-
   return (
     <section
       id="portfolio"
-      className="relative py-20 sm:py-28 bg-[#1f063b] text-white overflow-hidden border-t border-purple-900/40"
+      className="relative py-20 sm:py-28 bg-gradient-to-b from-[#071D1E] via-[#092B2B]/65 to-[#050B0D] text-white overflow-hidden border-t border-[#063C38]"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-purple-600/15 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[300px] bg-pink-600/10 blur-[130px] pointer-events-none rounded-full" />
+      {/* Background ambient emerald lighting */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] bg-[#063C38]/40 blur-[150px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[300px] bg-[#092B2B]/50 blur-[130px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header matching Screenshot 1, 2, 3 */}
+        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <p
             id="portfolio-sublabel"
-            className="text-xs sm:text-sm font-extrabold tracking-[0.25em] text-purple-200 uppercase mb-3 inline-block"
+            className="text-xs sm:text-sm font-extrabold tracking-[0.25em] text-[#D7FF4F] uppercase mb-3 inline-block"
           >
             PORTFOLIO
           </p>
@@ -234,10 +201,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
             id="portfolio-heading"
             className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight uppercase leading-tight"
           >
-            MY RECENT WORK
+            MY RECENT <span className="text-[#D7FF4F]">WORK</span>
           </h2>
 
-          {/* Filter Pills matching Screenshot 1, 2, 3 */}
+          {/* Filter Pills */}
           <div
             id="portfolio-filter-tabs"
             className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8"
@@ -251,8 +218,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   onClick={() => handleTabChange(tab.id)}
                   className={`px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-2 ${
                     isActive
-                      ? 'bg-white text-black border-white shadow-xl shadow-white/10 scale-105'
-                      : 'bg-black/90 text-white border-white hover:bg-white/15'
+                      ? 'bg-[#D7FF4F] text-[#050B0D] border-[#D7FF4F] shadow-xl shadow-black/40 scale-105'
+                      : 'bg-[#050B0D]/80 text-white border-white/35 hover:border-[#D7FF4F] hover:text-[#D7FF4F]'
                   }`}
                 >
                   {tab.label}
@@ -262,7 +229,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
             <a
               href="#certificates"
               id="tab-certificates-link"
-              className="px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-2 bg-purple-950/60 text-purple-200 border-purple-600/50 hover:bg-pink-600 hover:text-white hover:border-pink-500 flex items-center gap-1.5"
+              className="px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-2 bg-[#092B2B]/80 text-white border-[#063C38] hover:bg-[#063C38] hover:text-[#D7FF4F] hover:border-[#D7FF4F] flex items-center gap-1.5"
             >
               <span>Certificates</span>
             </a>
@@ -270,12 +237,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
 
           {/* Toast Notification */}
           {notification && (
-            <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 text-xs font-medium animate-in fade-in slide-in-from-top-2 duration-200 shadow-lg">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#063C38] border border-[#D7FF4F]/40 text-white text-xs font-medium animate-in fade-in slide-in-from-top-2 duration-200 shadow-lg">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#D7FF4F] shrink-0" />
               <span>{notification}</span>
               <button
                 onClick={() => setNotification(null)}
-                className="ml-1 p-0.5 rounded-full hover:bg-emerald-900/60 text-emerald-400 hover:text-white transition-colors cursor-pointer"
+                className="ml-1 p-0.5 rounded-full hover:bg-[#092B2B] text-[#D7FF4F] hover:text-white transition-colors cursor-pointer"
                 title="Dismiss"
               >
                 <X className="w-3.5 h-3.5" />
@@ -291,7 +258,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
           <button
             id="portfolio-carousel-prev-btn"
             onClick={prevSlide}
-            className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/80 hover:bg-pink-600 text-white border-2 border-white/80 hover:border-pink-400 flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
+            className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#050B0D]/90 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border-2 border-white/60 hover:border-[#D7FF4F] flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
             aria-label="Previous work item"
             title="Previous Project"
           >
@@ -302,7 +269,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
           <button
             id="portfolio-carousel-next-btn"
             onClick={nextSlide}
-            className="absolute -right-3 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/80 hover:bg-pink-600 text-white border-2 border-white/80 hover:border-pink-400 flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
+            className="absolute -right-3 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#050B0D]/90 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border-2 border-white/60 hover:border-[#D7FF4F] flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
             aria-label="Next work item"
             title="Next Project"
           >
@@ -316,7 +283,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
               id="portfolio-carousel-track"
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch transition-transform duration-500 ease-out"
             >
-              {tabProjects.map((project, idx) => (
+              {tabProjects.map((project) => (
                 <div
                   key={project.id}
                   id={`carousel-item-${project.id}`}
@@ -324,10 +291,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                     setModalViewMode(project.pdfUrl ? 'pdf' : project.excelData ? 'excel' : 'image');
                     setSelectedProject(project);
                   }}
-                  className="group relative flex flex-col bg-black rounded-xl overflow-hidden border border-purple-900/60 hover:border-pink-500/80 shadow-2xl shadow-black/60 hover:shadow-pink-950/40 transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
+                  className="group relative flex flex-col bg-[#050B0D] rounded-xl overflow-hidden border border-[#063C38] hover:border-[#D7FF4F]/70 shadow-2xl shadow-black/70 transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
                 >
                   {/* Image Preview Container */}
-                  <div className="relative aspect-video w-full overflow-hidden bg-black border-b border-purple-900/40 flex items-center justify-center">
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#050B0D] border-b border-[#063C38] flex items-center justify-center">
                     {project.excelData && cardViewModes[project.id] === 'excel' ? (
                       <ExcelSheetViewer data={project.excelData} compact />
                     ) : (
@@ -343,7 +310,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                     {/* Excel View / Image Toggle if excelData exists */}
                     {project.excelData && (
                       <div
-                        className="absolute top-2 right-2 z-20 flex items-center bg-black/90 rounded-md border border-emerald-500/50 p-0.5 shadow-lg backdrop-blur-sm"
+                        className="absolute top-2 right-2 z-20 flex items-center bg-[#050B0D]/90 rounded-md border border-[#063C38] p-0.5 shadow-lg backdrop-blur-sm"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
@@ -351,8 +318,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                           onClick={() => setCardViewModes((prev) => ({ ...prev, [project.id]: 'image' }))}
                           className={`px-2 py-0.5 text-[10px] font-bold rounded transition-colors ${
                             cardViewModes[project.id] !== 'excel'
-                              ? 'bg-purple-900 text-white shadow'
-                              : 'text-neutral-400 hover:text-white'
+                              ? 'bg-[#092B2B] text-white shadow'
+                              : 'text-[#A6ADAD] hover:text-white'
                           }`}
                           title="View Screenshot Preview"
                         >
@@ -363,12 +330,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                           onClick={() => setCardViewModes((prev) => ({ ...prev, [project.id]: 'excel' }))}
                           className={`px-2 py-0.5 text-[10px] font-bold rounded flex items-center gap-1 transition-colors ${
                             cardViewModes[project.id] === 'excel'
-                              ? 'bg-emerald-600 text-white shadow'
-                              : 'text-emerald-400 hover:text-white'
+                              ? 'bg-[#D7FF4F] text-[#050B0D] shadow'
+                              : 'text-[#D7FF4F] hover:text-white'
                           }`}
                           title="View Excel Spreadsheet Data"
                         >
-                          <FileSpreadsheet className="w-3 h-3 text-emerald-300" />
+                          <FileSpreadsheet className="w-3 h-3" />
                           <span>Excel</span>
                         </button>
                       </div>
@@ -376,20 +343,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   </div>
 
                   {/* Card Bottom Box */}
-                  <div className="p-5 sm:p-6 bg-[#07010e] flex flex-col flex-grow justify-between text-left">
+                  <div className="p-5 sm:p-6 bg-[#061315] flex flex-col flex-grow justify-between text-left">
                     <div>
                       {/* Metric Tag */}
                       {project.metrics && (
                         <div className="mb-2.5">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-300 bg-emerald-950/70 border border-emerald-500/30">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-[#D7FF4F] bg-[#063C38]/70 border border-[#D7FF4F]/25">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D7FF4F] shrink-0" />
                             <span className="truncate">{project.metrics}</span>
                           </span>
                         </div>
                       )}
 
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-pink-300 transition-colors leading-snug">
+                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-[#D7FF4F] transition-colors leading-snug">
                           {project.title}
                         </h3>
                         {project.link && (
@@ -399,24 +366,24 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             title={`Open live site: ${project.link}`}
-                            className="p-1.5 rounded-lg bg-purple-950/80 hover:bg-pink-600 text-purple-300 hover:text-white border border-purple-800/60 transition-all shrink-0 cursor-pointer"
+                            className="p-1.5 rounded-lg bg-[#092B2B] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-[#063C38] hover:border-[#D7FF4F] transition-all shrink-0 cursor-pointer"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         )}
                       </div>
-                      <p className="text-sm text-neutral-200 font-medium leading-relaxed line-clamp-3">
+                      <p className="text-sm text-[#A6ADAD] font-medium leading-relaxed line-clamp-3">
                         {project.description}
                       </p>
                     </div>
 
                     {/* Tags */}
                     {project.tags && project.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-purple-950/60">
+                      <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-[#063C38]/60">
                         {project.tags.map((tag, tIdx) => (
                           <span
                             key={tIdx}
-                            className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-purple-950/80 text-purple-200 border border-purple-800/40"
+                            className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#092B2B] text-white/90 border border-[#063C38]"
                           >
                             {tag}
                           </span>
@@ -427,7 +394,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                     {/* Direct PDF & Report Actions inside Card Bottom Box */}
                     {(project.pdfUrl || project.excelData || project.category === 'SEO Audits') && (
                       <div
-                        className="mt-4 pt-3 border-t border-purple-950/60 flex items-center justify-between gap-2"
+                        className="mt-4 pt-3 border-t border-[#063C38]/60 flex items-center justify-between gap-2"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
@@ -436,18 +403,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                             setModalViewMode(project.pdfUrl ? 'pdf' : 'image');
                             setSelectedProject(project);
                           }}
-                          className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-purple-100 bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-white bg-[#092B2B] hover:bg-[#063C38] border border-white/25 hover:border-[#D7FF4F] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                         >
-                          <ImageIcon className="w-3.5 h-3.5 text-pink-300" />
+                          <ImageIcon className="w-3.5 h-3.5 text-[#D7FF4F]" />
                           <span>{project.pdfUrl ? 'View PDF' : 'View Report'}</span>
                         </button>
                         {project.pdfUrl ? (
                           <a
                             href={project.pdfUrl}
                             download="Shanti_Sahyog_Humanised_SEO_Audit.pdf"
-                            className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-white bg-rose-700 hover:bg-rose-600 border border-rose-400/50 shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                            className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                           >
-                            <FileText className="w-3.5 h-3.5 text-pink-100" />
+                            <FileText className="w-3.5 h-3.5" />
                             <span>PDF Report</span>
                           </a>
                         ) : (
@@ -461,9 +428,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                                 project.image
                               )
                             }
-                            className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-white bg-rose-700 hover:bg-rose-600 border border-rose-400/50 shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                            className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                           >
-                            <FileText className="w-3.5 h-3.5 text-pink-100" />
+                            <FileText className="w-3.5 h-3.5" />
                             <span>PDF Report</span>
                           </button>
                         )}
@@ -482,7 +449,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                 key={dotIdx}
                 onClick={() => setCurrentIndex(dotIdx)}
                 className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  currentIndex === dotIdx ? 'w-8 bg-pink-500' : 'w-2.5 bg-purple-800/60 hover:bg-purple-600'
+                  currentIndex === dotIdx ? 'w-8 bg-[#D7FF4F]' : 'w-2.5 bg-[#063C38] hover:bg-[#092B2B]'
                 }`}
                 aria-label={`Go to slide ${dotIdx + 1}`}
               />
@@ -493,9 +460,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
           <div className="mt-12 text-center">
             <button
               onClick={() => onOpenContact(activeTab === 'Websites' ? 'WordPress Website Design' : activeTab === 'SEO Audits' ? 'SEO' : 'Social Media Marketing')}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm sm:text-base font-bold text-white bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 shadow-xl shadow-pink-950/50 hover:shadow-pink-600/30 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm sm:text-base font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-xl shadow-black/40 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-yellow-300" />
+              <Sparkles className="w-4 h-4 text-[#050B0D]" />
               <span>Request a Similar {activeTab === 'Websites' ? 'Website' : activeTab === 'SEO Audits' ? 'SEO Audit' : 'Social Media Plan'}</span>
             </button>
           </div>
@@ -508,30 +475,27 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
       {selectedProject && (
         <div
           id="project-detail-modal-backdrop"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#050B0D]/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto"
           onClick={() => setSelectedProject(null)}
         >
           <div
             id="project-detail-modal-container"
-            className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-[#140728] border border-purple-700/50 shadow-2xl shadow-purple-950 text-left my-auto overflow-hidden"
+            className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-[#092B2B] border border-[#063C38] shadow-2xl shadow-black/80 text-left my-auto overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Prominent Cross Button to leave current screen */}
             <button
               id="close-project-modal-btn"
               onClick={() => setSelectedProject(null)}
-              className="absolute top-4 right-4 z-40 w-11 h-11 rounded-full flex items-center justify-center bg-black/85 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md group"
+              className="absolute top-4 right-4 z-40 w-11 h-11 rounded-full flex items-center justify-center bg-[#050B0D] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/25 hover:border-[#D7FF4F] shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md group"
               aria-label="Close project view"
               title="Close (Esc)"
             >
-              <X className="w-5 h-5 text-purple-100 group-hover:text-white transition-colors" />
+              <X className="w-5 h-5 transition-colors" />
             </button>
 
-            {/* Scrollable Modal Body */}
             <div className="overflow-y-auto p-5 sm:p-8 flex-1">
-              {/* If Project has PDF or Excel Data, offer tabs between PDF Document, Dashboard Screenshot & Live Excel Sheet */}
               {(selectedProject.pdfUrl || selectedProject.excelData) && (
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4 bg-purple-950/60 p-2 rounded-2xl border border-purple-800/40">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4 bg-[#050B0D]/80 p-2 rounded-2xl border border-[#063C38]">
                   <div className="flex flex-wrap items-center gap-2">
                     {selectedProject.pdfUrl && (
                       <button
@@ -539,11 +503,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                         onClick={() => setModalViewMode('pdf')}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                           modalViewMode === 'pdf'
-                            ? 'bg-rose-600 text-white shadow-lg'
-                            : 'text-rose-300 hover:text-white'
+                            ? 'bg-[#D7FF4F] text-[#050B0D] shadow-lg'
+                            : 'text-[#A6ADAD] hover:text-white'
                         }`}
                       >
-                        <FileText className="w-3.5 h-3.5 text-pink-200" />
+                        <FileText className="w-3.5 h-3.5" />
                         <span>PDF Audit Document</span>
                       </button>
                     )}
@@ -552,11 +516,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                       onClick={() => setModalViewMode('image')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                         modalViewMode === 'image'
-                          ? 'bg-purple-800 text-white shadow-md'
-                          : 'text-purple-300 hover:text-white'
+                          ? 'bg-[#063C38] text-white shadow-md'
+                          : 'text-[#A6ADAD] hover:text-white'
                       }`}
                     >
-                      <ImageIcon className="w-3.5 h-3.5 text-purple-300" />
+                      <ImageIcon className="w-3.5 h-3.5 text-[#D7FF4F]" />
                       <span>Visual Dashboard Image</span>
                     </button>
                     {selectedProject.excelData && (
@@ -565,11 +529,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                         onClick={() => setModalViewMode('excel')}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                           modalViewMode === 'excel'
-                            ? 'bg-emerald-600 text-white shadow-lg'
-                            : 'text-emerald-400 hover:text-white'
+                            ? 'bg-[#D7FF4F] text-[#050B0D] shadow-lg'
+                            : 'text-[#D7FF4F] hover:text-white'
                         }`}
                       >
-                        <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-200" />
+                        <FileSpreadsheet className="w-3.5 h-3.5" />
                         <span>Audit Sheet ({selectedProject.excelData.fileName})</span>
                       </button>
                     )}
@@ -578,7 +542,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   <button
                     type="button"
                     onClick={(e) => triggerImageUploadFor(selectedProject.id, e)}
-                    className="px-3 py-1 rounded-lg text-xs font-semibold bg-purple-900/80 hover:bg-pink-600 text-purple-200 hover:text-white border border-purple-700/60 transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#063C38] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/15 transition-colors flex items-center gap-1.5 cursor-pointer"
                     title="Upload or replace image with a screenshot"
                   >
                     <Upload className="w-3 h-3" />
@@ -588,10 +552,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
               )}
 
               {selectedProject.pdfUrl && modalViewMode === 'pdf' ? (
-                <div className="w-full rounded-2xl overflow-hidden mb-6 bg-[#0b0418] border border-purple-700/60 shadow-xl">
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-purple-950/80 border-b border-purple-800/50">
-                    <span className="text-xs font-bold text-pink-200 flex items-center gap-1.5">
-                      <FileText className="w-4 h-4 text-rose-400" />
+                <div className="w-full rounded-2xl overflow-hidden mb-6 bg-[#050B0D] border border-[#063C38] shadow-xl">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#063C38]/70 border-b border-[#063C38]">
+                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                      <FileText className="w-4 h-4 text-[#D7FF4F]" />
                       <span>4-Page SEO Audit PDF Report</span>
                     </span>
                     <div className="flex items-center gap-2">
@@ -599,15 +563,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                         href={selectedProject.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-purple-900 hover:bg-purple-800 text-purple-100 border border-purple-700/60 flex items-center gap-1"
+                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#050B0D] hover:bg-[#092B2B] text-white border border-white/25 flex items-center gap-1"
                       >
-                        <ExternalLink className="w-3 h-3" />
+                        <ExternalLink className="w-3 h-3 text-[#D7FF4F]" />
                         <span>Open PDF</span>
                       </a>
                       <a
                         href={selectedProject.pdfUrl}
                         download="Shanti_Sahyog_Humanised_SEO_Audit.pdf"
-                        className="px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white flex items-center gap-1"
+                        className="px-3 py-1 rounded-lg text-xs font-bold bg-[#D7FF4F] hover:bg-[#c5f035] text-[#050B0D] flex items-center gap-1"
                       >
                         <FileText className="w-3 h-3" />
                         <span>Download PDF</span>
@@ -627,7 +591,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   onUploadImageClick={() => triggerImageUploadFor(selectedProject.id)}
                 />
               ) : (
-                <div className="relative w-full rounded-2xl overflow-hidden mb-6 bg-black border border-purple-800/50 flex items-center justify-center">
+                <div className="relative w-full rounded-2xl overflow-hidden mb-6 bg-[#050B0D] border border-[#063C38] flex items-center justify-center">
                   <img
                     src={selectedProject.image}
                     alt={selectedProject.title}
@@ -637,12 +601,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                 </div>
               )}
 
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-bold text-pink-300 bg-pink-950/60 border border-pink-500/30">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="px-3 py-1 rounded-full text-xs font-bold text-[#050B0D] bg-[#D7FF4F]">
                   {selectedProject.category}
                 </span>
                 {selectedProject.metrics && (
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/30">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold text-[#D7FF4F] bg-[#063C38] border border-[#D7FF4F]/30">
                     {selectedProject.metrics}
                   </span>
                 )}
@@ -652,22 +616,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                 {selectedProject.title}
               </h3>
 
-              <p className="text-sm sm:text-base text-purple-100/90 mb-6 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#A6ADAD] mb-6 leading-relaxed">
                 {selectedProject.description}
               </p>
 
               {/* Tags */}
               <div className="mb-6">
-                <p className="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-2">
+                <p className="text-xs font-semibold text-[#D7FF4F] uppercase tracking-wider mb-2">
                   Included Core Capabilities
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium bg-purple-950 border border-purple-800 text-purple-200"
+                      className="flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium bg-[#050B0D] border border-[#063C38] text-white"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-pink-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D7FF4F]" />
                       <span>{tag}</span>
                     </span>
                   ))}
@@ -675,14 +639,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
               </div>
 
               {/* Modal actions */}
-              <div className="pt-4 border-t border-purple-900/40 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-4 border-t border-[#063C38] flex flex-col sm:flex-row items-center justify-between gap-3">
                 {selectedProject.link ? (
                   <div className="w-full sm:w-auto flex flex-col sm:flex-row items-start sm:items-center gap-2">
                     <a
                       href={selectedProject.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-pink-600 hover:bg-pink-500 shadow-lg shadow-pink-950 border border-pink-400/50 transition-all flex items-center justify-center gap-2 cursor-pointer group"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#050B0D] hover:bg-[#063C38] shadow-lg border border-white/35 hover:border-[#D7FF4F] hover:text-[#D7FF4F] transition-all flex items-center justify-center gap-2 cursor-pointer group"
                     >
                       <span>
                         {selectedProject.link.includes('any2digital')
@@ -699,14 +663,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                             : 'Visit Instagram Page'
                           : 'Open Live Link'}
                       </span>
-                      <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      <ExternalLink className="w-4 h-4 text-[#D7FF4F] group-hover:translate-x-0.5 transition-transform" />
                     </a>
-                    <span className="text-[11px] text-purple-300/80 font-mono truncate max-w-[220px]">
+                    <span className="text-[11px] text-[#A6ADAD] font-mono truncate max-w-[220px]">
                       {selectedProject.link.replace(/^https?:\/\//, '')}
                     </span>
                   </div>
                 ) : (
-                  <p className="text-xs text-purple-300 font-medium">
+                  <p className="text-xs text-[#A6ADAD] font-medium">
                     {selectedProject.category === 'SEO Audits'
                       ? 'Technical SEO & Ranking Case Study'
                       : 'Crafted by Khushi Ved Prakash'}
@@ -717,9 +681,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                     <a
                       href={selectedProject.pdfUrl}
                       download="Shanti_Sahyog_Humanised_SEO_Audit.pdf"
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-rose-700 hover:bg-rose-600 border border-rose-400/50 shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#063C38] hover:bg-[#092B2B] border border-[#D7FF4F]/40 shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                     >
-                      <FileText className="w-4 h-4 text-pink-200" />
+                      <FileText className="w-4 h-4 text-[#D7FF4F]" />
                       <span>Download PDF</span>
                     </a>
                   ) : (selectedProject.excelData || selectedProject.category === 'SEO Audits') && (
@@ -733,9 +697,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                           selectedProject.image
                         )
                       }
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-rose-700 hover:bg-rose-600 border border-rose-400/50 shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#063C38] hover:bg-[#092B2B] border border-[#D7FF4F]/40 shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                     >
-                      <FileText className="w-4 h-4 text-pink-200" />
+                      <FileText className="w-4 h-4 text-[#D7FF4F]" />
                       <span>Download PDF</span>
                     </button>
                   )}
@@ -743,9 +707,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                     type="button"
                     id="btn-bottom-close-project-modal"
                     onClick={() => setSelectedProject(null)}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-900 border border-purple-800/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#050B0D] hover:bg-[#063C38] border border-white/25 hover:border-[#D7FF4F] transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                   >
-                    <X className="w-4 h-4 text-pink-400" />
+                    <X className="w-4 h-4 text-[#D7FF4F]" />
                     <span>Close Screen</span>
                   </button>
                   <button
@@ -753,7 +717,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                       setSelectedProject(null);
                       onOpenContact(selectedProject.title);
                     }}
-                    className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 shadow-lg shadow-pink-950 transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-lg shadow-black/40 transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                   >
                     <span>Inquire About Similar Project</span>
                     <ArrowRight className="w-4 h-4" />
@@ -766,7 +730,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
         </div>
       )}
 
-      {/* Hidden File Input for Direct Image Upload / Replacement */}
+      {/* Hidden File Input */}
       <input
         ref={fileInputRef}
         type="file"
@@ -776,7 +740,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
         onChange={handleFileInputChange}
       />
 
-      {/* Image Cropper and Positioner Modal */}
+      {/* Image Cropper Modal */}
       <ImageCropperModal
         isOpen={!!cropperTarget}
         imageUrl={cropperTarget?.imageUrl || null}

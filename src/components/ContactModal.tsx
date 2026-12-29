@@ -96,26 +96,26 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
   return (
     <div
       id="connect-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050B0D]/85 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
         id="connect-modal-container"
-        className="relative w-full max-w-lg rounded-3xl bg-[#14062a] border border-purple-700/50 p-6 sm:p-8 shadow-2xl shadow-purple-950 overflow-hidden text-left"
+        className="relative w-full max-w-lg rounded-3xl bg-[#092B2B] border border-[#063C38] p-6 sm:p-8 shadow-2xl shadow-black/80 overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           id="close-connect-modal-btn"
           onClick={onClose}
-          className="absolute top-4 right-4 z-30 w-11 h-11 rounded-full flex items-center justify-center bg-black/85 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
+          className="absolute top-4 right-4 z-30 w-11 h-11 rounded-full flex items-center justify-center bg-[#050B0D] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/25 hover:border-[#D7FF4F] shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
           aria-label="Close connect modal"
           title="Close (Esc)"
         >
-          <X className="w-5 h-5 text-purple-100 group-hover:text-white transition-colors" />
+          <X className="w-5 h-5 transition-colors" />
         </button>
 
         <div className="flex items-center gap-3.5 mb-6 pr-16">
-          <div className="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-500 shrink-0 shadow-md shadow-purple-950">
+          <div className="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-[#D7FF4F] via-[#063C38] to-[#092B2B] shrink-0 shadow-md shadow-black/50">
             <img
               src={portfolioImages.avatar}
               alt={personalInfo.name}
@@ -123,7 +123,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
             />
           </div>
           <div>
-            <span className="text-xs font-bold text-pink-400 uppercase tracking-widest block">
+            <span className="text-xs font-bold text-[#D7FF4F] uppercase tracking-widest block">
               Direct To Gmail
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
@@ -133,15 +133,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
         </div>
 
         {submitted ? (
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-950 to-pink-950 border border-pink-500/40 text-center">
-            <div className="w-12 h-12 rounded-full bg-pink-500/20 text-pink-400 mx-auto flex items-center justify-center mb-3">
+          <div className="p-6 rounded-2xl bg-[#050B0D] border border-[#D7FF4F]/40 text-center">
+            <div className="w-12 h-12 rounded-full bg-[#D7FF4F]/15 text-[#D7FF4F] mx-auto flex items-center justify-center mb-3">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <h4 className="text-lg font-bold text-white mb-1">Enquiry Routed to Gmail</h4>
-            <p className="text-xs text-neutral-300 mb-3">
+            <p className="text-xs text-[#A6ADAD] mb-3">
               Thank you {formState.name}! Your enquiry for{' '}
               <span className="text-white font-semibold">{formState.service}</span> is addressed to{' '}
-              <span className="text-pink-300 font-semibold">{ENQUIRY_RECIPIENT_EMAIL}</span>. Khushi will reply to{' '}
+              <span className="text-[#D7FF4F] font-semibold">{ENQUIRY_RECIPIENT_EMAIL}</span>. Khushi will reply to{' '}
               <span className="text-white font-semibold">{formState.email}</span> shortly.
             </p>
             {sendError && (
@@ -152,23 +152,23 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 href={buildGmailComposeUrl({ ...formState, source: 'Quick Connect Modal' })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-full text-xs font-semibold bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-700/60 flex items-center gap-1.5 transition-all"
+                className="px-4 py-2 rounded-full text-xs font-semibold bg-[#092B2B] hover:bg-[#063C38] text-white border border-white/25 hover:border-[#D7FF4F] flex items-center gap-1.5 transition-all"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-pink-300" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#D7FF4F]" />
                 <span>Open in Gmail</span>
               </a>
               <a
                 href={buildMailtoUrl({ ...formState, source: 'Quick Connect Modal' })}
-                className="px-4 py-2 rounded-full text-xs font-semibold bg-purple-900/80 hover:bg-purple-800 text-purple-100 border border-purple-700/60 flex items-center gap-1.5 transition-all"
+                className="px-4 py-2 rounded-full text-xs font-semibold bg-[#092B2B] hover:bg-[#063C38] text-white border border-white/25 hover:border-[#D7FF4F] flex items-center gap-1.5 transition-all"
               >
-                <Mail className="w-3.5 h-3.5 text-pink-300" />
+                <Mail className="w-3.5 h-3.5 text-[#D7FF4F]" />
                 <span>Email App</span>
               </a>
               <button
                 type="button"
                 id="close-contact-success-btn"
                 onClick={resetAndClose}
-                className="px-6 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-white flex items-center justify-center gap-2 active:scale-95 cursor-pointer shadow-lg hover:from-pink-500 hover:to-purple-500 transition-all"
+                className="px-6 py-2 rounded-full text-xs font-bold bg-[#D7FF4F] hover:bg-[#c5f035] text-[#050B0D] flex items-center justify-center gap-2 active:scale-95 cursor-pointer shadow-lg transition-all"
               >
                 <X className="w-4 h-4" />
                 <span>Close Screen</span>
@@ -178,7 +178,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-white uppercase tracking-wider mb-1.5">
                 Full Name *
               </label>
               <input
@@ -187,12 +187,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 value={formState.name}
                 onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                 placeholder="Your Name"
-                className="w-full px-4 py-2.5 rounded-xl bg-purple-950/50 border border-purple-800/60 focus:border-pink-500 focus:outline-none text-white text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none text-white placeholder-[#A6ADAD]/60 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-white uppercase tracking-wider mb-1.5">
                 Email Address *
               </label>
               <input
@@ -201,18 +201,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 value={formState.email}
                 onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                 placeholder="name@company.com"
-                className="w-full px-4 py-2.5 rounded-xl bg-purple-950/50 border border-purple-800/60 focus:border-pink-500 focus:outline-none text-white text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none text-white placeholder-[#A6ADAD]/60 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-white uppercase tracking-wider mb-1.5">
                 Service You Are Interested In
               </label>
               <select
                 value={formState.service}
                 onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#1b0a36] border border-purple-800/60 focus:border-pink-500 focus:outline-none text-white text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none text-white text-sm"
               >
                 {extraPresetOption && (
                   <option value={extraPresetOption}>{extraPresetOption}</option>
@@ -228,7 +228,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-purple-200 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-white uppercase tracking-wider mb-1.5">
                 Project Scope or Message *
               </label>
               <textarea
@@ -237,7 +237,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 value={formState.message}
                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                 placeholder="Give a brief summary of your project..."
-                className="w-full px-4 py-2.5 rounded-xl bg-purple-950/50 border border-purple-800/60 focus:border-pink-500 focus:outline-none text-white text-sm resize-none"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] focus:border-[#D7FF4F] focus:outline-none text-white placeholder-[#A6ADAD]/60 text-sm resize-none"
               />
             </div>
 
@@ -246,15 +246,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 type="button"
                 id="btn-close-contact-modal-bottom"
                 onClick={onClose}
-                className="w-1/3 py-3.5 rounded-xl font-semibold text-purple-200 hover:text-white text-sm bg-purple-950/80 hover:bg-purple-900 border border-purple-800/60 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                className="w-1/3 py-3.5 rounded-xl font-semibold text-white text-sm bg-[#050B0D] hover:bg-[#063C38] border border-white/25 hover:border-[#D7FF4F] transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
               >
-                <X className="w-4 h-4 text-pink-400" />
+                <X className="w-4 h-4 text-[#D7FF4F]" />
                 <span>Close</span>
               </button>
               <button
                 type="submit"
                 disabled={isSending}
-                className="w-2/3 py-3.5 rounded-xl font-bold text-white text-sm bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 disabled:opacity-60 shadow-lg shadow-pink-900/50 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-2/3 py-3.5 rounded-xl font-bold text-[#050B0D] text-sm bg-[#D7FF4F] hover:bg-[#c5f035] disabled:opacity-60 shadow-lg shadow-black/40 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 {isSending ? (
                   <>
@@ -270,18 +270,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
               </button>
             </div>
 
-            <div className="pt-3 border-t border-purple-900/40 flex flex-wrap items-center justify-center gap-3 text-xs text-purple-300">
+            <div className="pt-3 border-t border-[#063C38] flex flex-wrap items-center justify-center gap-3 text-xs text-[#A6ADAD]">
               <a
                 href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}`}
                 className="flex items-center gap-1 hover:text-white transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-pink-400" />
+                <Mail className="w-3.5 h-3.5 text-[#D7FF4F]" />
                 <span>Sent directly to {ENQUIRY_RECIPIENT_EMAIL}</span>
               </a>
-              <span>•</span>
+              <span className="text-[#D7FF4F]">•</span>
               <a
                 href={`mailto:${ENQUIRY_RECIPIENT_EMAIL}?subject=${encodeURIComponent('Quick Portfolio Enquiry')}`}
-                className="flex items-center gap-1 hover:text-pink-300 text-pink-300/90 transition-colors"
+                className="flex items-center gap-1 hover:text-white text-[#D7FF4F] transition-colors"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Direct Email</span>

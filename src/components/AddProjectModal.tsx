@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { X, Upload, Image as ImageIcon, Link as LinkIcon, Check, Plus, AlertCircle, Crop } from 'lucide-react';
+import { X, Upload, Link as LinkIcon, Check, Plus, AlertCircle, Crop } from 'lucide-react';
 import { ProjectItem } from '../types';
 import { ImageCropperModal } from './ImageCropperModal';
 
@@ -99,7 +99,6 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
     onAddProject(newProject);
     onClose();
 
-    // Reset fields
     setTitle('');
     setDescription('');
     setLink('');
@@ -112,35 +111,33 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
   return (
     <div
       id="add-project-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050B0D]/85 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
         id="add-project-modal-content"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-[#18042c] border border-purple-800/80 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-pink-950/50 max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-2xl bg-[#092B2B] border border-[#063C38] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/80 max-h-[90vh] overflow-y-auto"
       >
-        {/* Prominent Cross Button to leave current screen */}
         <button
           id="close-add-project-modal-btn"
           onClick={onClose}
-          className="absolute top-4 right-4 z-30 w-11 h-11 rounded-full flex items-center justify-center bg-black/85 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
+          className="absolute top-4 right-4 z-30 w-11 h-11 rounded-full flex items-center justify-center bg-[#050B0D] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/25 hover:border-[#D7FF4F] shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
           aria-label="Close modal"
           title="Close (Esc)"
         >
-          <X className="w-5 h-5 text-purple-100 group-hover:text-white transition-colors" />
+          <X className="w-5 h-5 transition-colors" />
         </button>
 
-        {/* Modal Header */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-pink-600/20 border border-pink-500/40 flex items-center justify-center text-pink-400">
+          <div className="w-10 h-10 rounded-xl bg-[#063C38] border border-[#D7FF4F]/30 flex items-center justify-center text-[#D7FF4F]">
             <Plus className="w-6 h-6" />
           </div>
           <div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">
               Add New Project / Image
             </h3>
-            <p className="text-xs sm:text-sm text-purple-300">
+            <p className="text-xs sm:text-sm text-[#A6ADAD]">
               Upload screenshot images to showcase in the portfolio section
             </p>
           </div>
@@ -154,21 +151,20 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Image Upload Area */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-200">
-                Project Image / Screenshot <span className="text-pink-500">*</span>
+              <label className="block text-xs font-bold uppercase tracking-wider text-white">
+                Project Image / Screenshot <span className="text-[#D7FF4F]">*</span>
               </label>
-              <div className="flex items-center gap-1 bg-black/60 p-0.5 rounded-lg border border-purple-900/60 text-xs">
+              <div className="flex items-center gap-1 bg-[#050B0D] p-0.5 rounded-lg border border-[#063C38] text-xs">
                 <button
                   type="button"
                   id="tab-mode-upload"
                   onClick={() => setImageSourceMode('upload')}
                   className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                     imageSourceMode === 'upload'
-                      ? 'bg-pink-600 text-white font-semibold'
-                      : 'text-purple-300 hover:text-white'
+                      ? 'bg-[#D7FF4F] text-[#050B0D] font-bold'
+                      : 'text-[#A6ADAD] hover:text-white'
                   }`}
                 >
                   Upload File
@@ -179,8 +175,8 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                   onClick={() => setImageSourceMode('url')}
                   className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                     imageSourceMode === 'url'
-                      ? 'bg-pink-600 text-white font-semibold'
-                      : 'text-purple-300 hover:text-white'
+                      ? 'bg-[#D7FF4F] text-[#050B0D] font-bold'
+                      : 'text-[#A6ADAD] hover:text-white'
                   }`}
                 >
                   Image URL
@@ -211,15 +207,15 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                   onClick={() => fileInputRef.current?.click()}
                   className={`relative border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all ${
                     dragActive
-                      ? 'border-pink-500 bg-pink-950/30'
+                      ? 'border-[#D7FF4F] bg-[#063C38]/50'
                       : imagePreview
-                      ? 'border-pink-500/60 bg-black/40'
-                      : 'border-purple-800/70 hover:border-pink-500/50 bg-black/30'
+                      ? 'border-[#D7FF4F]/60 bg-[#050B0D]/60'
+                      : 'border-[#063C38] hover:border-[#D7FF4F]/60 bg-[#050B0D]/50'
                   }`}
                 >
                   {imagePreview ? (
                     <div className="space-y-3">
-                      <div className="relative aspect-video max-h-48 mx-auto rounded-lg overflow-hidden border border-purple-800 shadow-md group">
+                      <div className="relative aspect-video max-h-48 mx-auto rounded-lg overflow-hidden border border-[#063C38] shadow-md group">
                         <img
                           src={imagePreview}
                           alt="Preview"
@@ -232,15 +228,15 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                             e.stopPropagation();
                             setIsCropperOpen(true);
                           }}
-                          className="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-full bg-black/85 hover:bg-pink-600 text-white text-xs font-bold border border-purple-500/60 shadow-lg flex items-center gap-1.5 backdrop-blur-sm cursor-pointer transition-all hover:scale-105"
+                          className="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-full bg-[#050B0D]/90 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] text-xs font-bold border border-[#D7FF4F]/50 shadow-lg flex items-center gap-1.5 backdrop-blur-sm cursor-pointer transition-all hover:scale-105"
                           title="Crop and position image"
                         >
-                          <Crop className="w-3.5 h-3.5 text-pink-300" />
+                          <Crop className="w-3.5 h-3.5" />
                           <span>Crop Image</span>
                         </button>
                       </div>
                       <div className="flex items-center justify-between px-1">
-                        <p className="text-xs text-pink-300 font-medium">
+                        <p className="text-xs text-[#D7FF4F] font-medium">
                           Click or drag to replace image
                         </p>
                         <button
@@ -250,22 +246,22 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                             e.stopPropagation();
                             setIsCropperOpen(true);
                           }}
-                          className="text-xs text-purple-200 hover:text-pink-300 flex items-center gap-1 underline underline-offset-2 cursor-pointer"
+                          className="text-xs text-white hover:text-[#D7FF4F] flex items-center gap-1 underline underline-offset-2 cursor-pointer"
                         >
-                          <Crop className="w-3 h-3 text-pink-400" />
-                          <span>Adjust & Crop</span>
+                          <Crop className="w-3 h-3 text-[#D7FF4F]" />
+                          <span>Adjust &amp; Crop</span>
                         </button>
                       </div>
                     </div>
                   ) : (
                     <div className="space-y-2 py-4">
-                      <div className="w-12 h-12 mx-auto rounded-full bg-purple-900/40 border border-purple-700/60 flex items-center justify-center text-pink-400">
+                      <div className="w-12 h-12 mx-auto rounded-full bg-[#063C38] border border-[#D7FF4F]/30 flex items-center justify-center text-[#D7FF4F]">
                         <Upload className="w-6 h-6" />
                       </div>
                       <p className="text-sm font-semibold text-white">
                         Click to browse or drag and drop image here
                       </p>
-                      <p className="text-xs text-purple-300/80">
+                      <p className="text-xs text-[#A6ADAD]">
                         Supports PNG, JPG, WebP, GIF (16:9 ratio recommended)
                       </p>
                     </div>
@@ -275,7 +271,7 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             ) : (
               <div className="space-y-2">
                 <div className="relative">
-                  <LinkIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-purple-400" />
+                  <LinkIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FF4F]" />
                   <input
                     type="url"
                     id="add-project-image-url-input"
@@ -285,11 +281,11 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                       setImagePreview(e.target.value);
                     }}
                     placeholder="https://example.com/screenshot.jpg"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-purple-800 text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-pink-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] text-sm text-white placeholder-[#A6ADAD]/60 focus:outline-none focus:border-[#D7FF4F]"
                   />
                 </div>
                 {imageUrl && (
-                  <div className="aspect-video max-h-36 rounded-lg overflow-hidden border border-purple-800 mx-auto">
+                  <div className="aspect-video max-h-36 rounded-lg overflow-hidden border border-[#063C38] mx-auto">
                     <img
                       src={imageUrl}
                       alt="URL Preview"
@@ -302,11 +298,10 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             )}
           </div>
 
-          {/* Title & Category Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
-                Project Title <span className="text-pink-500">*</span>
+              <label className="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
+                Project Title <span className="text-[#D7FF4F]">*</span>
               </label>
               <input
                 type="text"
@@ -315,19 +310,19 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. AI Humanizer or Adhar Computer Institute"
-                className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-purple-800 text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-pink-500"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] text-sm text-white placeholder-[#A6ADAD]/60 focus:outline-none focus:border-[#D7FF4F]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
                 Category
               </label>
               <select
                 id="add-project-category-select"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-purple-800 text-sm text-white focus:outline-none focus:border-pink-500 cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] text-sm text-white focus:outline-none focus:border-[#D7FF4F] cursor-pointer"
               >
                 <option value="Websites">Websites</option>
                 <option value="SEO Audits">SEO Audits</option>
@@ -336,27 +331,25 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
             </div>
           </div>
 
-          {/* Website / Live Link */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
               Live Website / Page URL
             </label>
             <div className="relative">
-              <LinkIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-purple-400" />
+              <LinkIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FF4F]" />
               <input
                 type="url"
                 id="add-project-link-input"
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
                 placeholder="https://aihumanizerfree.netlify.app or https://adhar-computer-institute.ai.studio"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-purple-800 text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-pink-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] text-sm text-white placeholder-[#A6ADAD]/60 focus:outline-none focus:border-[#D7FF4F]"
               />
             </div>
           </div>
 
-          {/* Description */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
               Description
             </label>
             <textarea
@@ -365,13 +358,12 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Brief summary of the website or campaign features..."
-              className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-purple-800 text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-pink-500 resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] text-sm text-white placeholder-[#A6ADAD]/60 focus:outline-none focus:border-[#D7FF4F] resize-none"
             />
           </div>
 
-          {/* Tags */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
               Tags / Technologies (comma-separated)
             </label>
             <input
@@ -380,25 +372,24 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
               placeholder="React, Tailwind, SEO, Next.js"
-              className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-purple-800 text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-pink-500"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#050B0D] border border-[#063C38] text-sm text-white placeholder-[#A6ADAD]/60 focus:outline-none focus:border-[#D7FF4F]"
             />
           </div>
 
-          {/* Actions */}
-          <div className="pt-4 border-t border-purple-900/60 flex flex-col sm:flex-row items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#063C38] flex flex-col sm:flex-row items-center justify-end gap-3">
             <button
               type="button"
               id="cancel-add-project-btn"
               onClick={onClose}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-900 border border-purple-800/60 transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#050B0D] hover:bg-[#063C38] border border-white/25 hover:border-[#D7FF4F] transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
             >
-              <X className="w-4 h-4 text-pink-400" />
+              <X className="w-4 h-4 text-[#D7FF4F]" />
               <span>Close Screen</span>
             </button>
             <button
               type="submit"
               id="submit-add-project-btn"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-pink-600 hover:bg-pink-500 shadow-lg shadow-pink-950 border border-pink-400/40 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
             >
               <Check className="w-4 h-4" />
               <span>Add to Portfolio</span>
@@ -407,7 +398,6 @@ export const AddProjectModal: React.FC<AddProjectModalProps> = ({
         </form>
       </div>
 
-      {/* Image Cropper Modal */}
       <ImageCropperModal
         isOpen={isCropperOpen}
         imageUrl={imagePreview}

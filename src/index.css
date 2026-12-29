@@ -1,11 +1,30 @@
 @import "tailwindcss";
 
+:root {
+  --bg-primary: #050B0D;
+  --bg-secondary: #092B2B;
+  --bg-accent: #063C38;
+  --accent-lime: #D7FF4F;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A6ADAD;
+}
+
 @layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #120824;
-    color: #f8fafc;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: var(--bg-primary);
   }
 }
 
@@ -17,17 +36,17 @@
   font-family: 'Cinzel', serif;
 }
 
-/* Custom scrollbar for modern dark theme */
+/* Custom scrollbar for dark emerald theme */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0517;
+  background: #050B0D;
 }
 ::-webkit-scrollbar-thumb {
-  background: #4c1d95;
+  background: #063C38;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7c3aed;
+  background: #D7FF4F;
 }

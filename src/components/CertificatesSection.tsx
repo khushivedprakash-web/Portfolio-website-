@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, CheckCircle2, Award, ExternalLink, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { certificatesData, CertificateItem } from '../data/toolsAndCertificatesData';
 
 export const CertificatesSection: React.FC = () => {
@@ -25,7 +25,6 @@ export const CertificatesSection: React.FC = () => {
     setCurrentIndex((prev) => (prev >= certificatesData.length - 1 ? 0 : prev + 1));
   };
 
-  // Render HubSpot Academy logo with orange sprocket
   const renderHubSpotLogo = () => (
     <div className="flex items-center gap-1.5 select-none">
       <span className="font-extrabold text-sm sm:text-base text-neutral-900 tracking-tight flex items-center">
@@ -43,20 +42,6 @@ export const CertificatesSection: React.FC = () => {
     </div>
   );
 
-  // Render CEO signature matching Yamini Rangan's handwriting in image.png
-  const renderSignature = () => (
-    <div className="flex flex-col items-end select-none">
-      <svg className="w-24 h-8 text-neutral-800" viewBox="0 0 120 40" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M5 25 Q 18 5, 25 22 T 38 18 Q 48 8, 55 24 T 70 16 Q 85 5, 95 22 L 115 15" strokeLinecap="round" />
-        <path d="M12 28 Q 40 32, 90 26" strokeLinecap="round" strokeWidth="1.2" />
-      </svg>
-      <span className="text-[9px] font-semibold text-neutral-500 tracking-tight -mt-1">
-        CEO Yamini Rangan
-      </span>
-    </div>
-  );
-
-  // Render badge icons for each certification
   const renderBadge = (badgeType: CertificateItem['badgeType']) => {
     switch (badgeType) {
       case 'aeo':
@@ -96,49 +81,49 @@ export const CertificatesSection: React.FC = () => {
   return (
     <section
       id="certificates"
-      className="relative py-20 sm:py-28 bg-[#230843] text-white overflow-hidden border-t border-purple-900/40"
+      className="relative py-20 sm:py-28 bg-[#050B0D] text-white overflow-hidden border-t border-[#063C38]"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-purple-600/10 blur-[150px] pointer-events-none rounded-full" />
+      {/* Background ambient emerald glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[350px] bg-[#063C38]/35 blur-[150px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header matching image.png: Title flanked by horizontal rules */}
+        {/* Header: Title flanked by horizontal rules */}
         <div className="flex items-center justify-center mb-12 sm:mb-16">
-          <div className="flex-grow h-[1.5px] bg-purple-400/30 max-w-sm sm:max-w-md" />
+          <div className="flex-grow h-[1.5px] bg-[#063C38] max-w-sm sm:max-w-md" />
           <h2
             id="certificates-heading"
             className="px-6 sm:px-10 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight text-center"
           >
             Certificates
           </h2>
-          <div className="flex-grow h-[1.5px] bg-purple-400/30 max-w-sm sm:max-w-md" />
+          <div className="flex-grow h-[1.5px] bg-[#063C38] max-w-sm sm:max-w-md" />
         </div>
 
         {/* Carousel Container */}
         <div className="relative group">
           
-          {/* Previous Arrow Button matching image.png */}
+          {/* Previous Arrow Button */}
           <button
             id="cert-carousel-prev-btn"
             onClick={prevSlide}
-            className="absolute -left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center shadow-xl border border-white/20 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+            className="absolute -left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050B0D]/90 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] flex items-center justify-center shadow-xl border border-white/25 hover:border-[#D7FF4F] transition-all hover:scale-110 active:scale-95 cursor-pointer"
             aria-label="Previous certificate"
           >
             <ChevronLeft className="w-6 h-6 stroke-[3]" />
           </button>
 
-          {/* Next Arrow Button matching image.png */}
+          {/* Next Arrow Button */}
           <button
             id="cert-carousel-next-btn"
             onClick={nextSlide}
-            className="absolute -right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center shadow-xl border border-white/20 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+            className="absolute -right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050B0D]/90 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] flex items-center justify-center shadow-xl border border-white/25 hover:border-[#D7FF4F] transition-all hover:scale-110 active:scale-95 cursor-pointer"
             aria-label="Next certificate"
           >
             <ChevronRight className="w-6 h-6 stroke-[3]" />
           </button>
 
-          {/* Certificates Grid (3 Cards on Desktop matching image.png) */}
+          {/* Certificates Grid */}
           <div className="overflow-hidden px-1 py-4">
             <div
               id="certificates-track"
@@ -149,9 +134,9 @@ export const CertificatesSection: React.FC = () => {
                   key={cert.id}
                   id={`certificate-card-${cert.id}`}
                   onClick={() => setSelectedCert(cert)}
-                  className="group relative flex flex-col bg-white text-neutral-900 rounded-xl overflow-hidden shadow-2xl shadow-black/60 border border-purple-900/30 hover:border-pink-500/80 hover:shadow-purple-900/40 transition-all duration-300 cursor-pointer transform hover:-translate-y-1.5"
+                  className="group relative flex flex-col bg-white text-neutral-900 rounded-xl overflow-hidden shadow-2xl shadow-black/70 border border-[#063C38] hover:border-[#D7FF4F] transition-all duration-300 cursor-pointer transform hover:-translate-y-1.5"
                 >
-                  {/* Certificate Image Element (Easily Replaceable with Original Image) */}
+                  {/* Certificate Image Element */}
                   <div className="relative w-full aspect-[4/3] bg-white flex items-center justify-center p-2.5 sm:p-3 overflow-hidden">
                     <img
                       id={`certificate-img-${cert.id}`}
@@ -162,17 +147,17 @@ export const CertificatesSection: React.FC = () => {
                     />
                   </div>
 
-                  {/* Card bottom bar with Certificate Title & Verification */}
-                  <div className="px-5 py-3.5 bg-neutral-50 border-t border-neutral-200 flex items-center justify-between">
+                  {/* Card bottom bar */}
+                  <div className="px-5 py-3.5 bg-[#092B2B] border-t border-[#063C38] flex items-center justify-between gap-2">
                     <div className="overflow-hidden">
-                      <h3 className="text-base font-bold text-neutral-900 truncate group-hover:text-pink-600 transition-colors">
+                      <h3 className="text-base font-bold text-white truncate group-hover:text-[#D7FF4F] transition-colors">
                         {cert.title}
                       </h3>
-                      <p className="text-xs text-neutral-500 font-medium truncate">
+                      <p className="text-xs text-[#A6ADAD] font-medium truncate">
                         {cert.recipient} • {cert.issuer}
                       </p>
                     </div>
-                    <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
+                    <span className="text-[11px] font-semibold text-[#D7FF4F] bg-[#063C38] border border-[#D7FF4F]/30 px-2.5 py-0.5 rounded-full shrink-0">
                       Verified
                     </span>
                   </div>
@@ -181,14 +166,14 @@ export const CertificatesSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Carousel Dot Indicators matching image.png (3 dots, center active) */}
+          {/* Carousel Dot Indicators */}
           <div className="flex items-center justify-center gap-2 mt-8">
             {certificatesData.map((_, dotIdx) => (
               <button
                 key={dotIdx}
                 onClick={() => setCurrentIndex(dotIdx)}
                 className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  currentIndex === dotIdx ? 'w-2.5 bg-black' : 'w-2.5 bg-purple-900/80 hover:bg-purple-700'
+                  currentIndex === dotIdx ? 'w-7 bg-[#D7FF4F]' : 'w-2.5 bg-[#063C38] hover:bg-[#092B2B]'
                 }`}
                 aria-label={`Go to certificate slide ${dotIdx + 1}`}
               />
@@ -203,19 +188,18 @@ export const CertificatesSection: React.FC = () => {
       {selectedCert && (
         <div
           id="certificate-modal-backdrop"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#050B0D]/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto"
           onClick={() => setSelectedCert(null)}
         >
           <div
             id="certificate-modal-container"
-            className="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-white text-neutral-900 shadow-2xl border-4 border-[#ff7a59]/30 text-left my-auto overflow-hidden"
+            className="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-white text-neutral-900 shadow-2xl border-2 border-[#063C38] text-left my-auto overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Prominent Cross Button to leave current screen */}
             <button
               id="close-cert-modal-btn"
               onClick={() => setSelectedCert(null)}
-              className="absolute top-4 right-4 z-30 w-11 h-11 rounded-full flex items-center justify-center bg-neutral-100 hover:bg-neutral-900 text-neutral-700 hover:text-white border-2 border-neutral-300 hover:border-neutral-900 shadow-md transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
+              className="absolute top-4 right-4 z-30 w-11 h-11 rounded-full flex items-center justify-center bg-[#050B0D] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-[#063C38] hover:border-[#D7FF4F] shadow-md transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
               aria-label="Close certificate inspection"
               title="Close (Esc)"
             >
@@ -223,7 +207,7 @@ export const CertificatesSection: React.FC = () => {
             </button>
 
             <div className="overflow-y-auto p-6 sm:p-8 flex-1">
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-6 pr-12">
                 <div className="flex items-center gap-3">
                   {renderBadge(selectedCert.badgeType)}
                   <div>
@@ -250,7 +234,6 @@ export const CertificatesSection: React.FC = () => {
                 {selectedCert.description}
               </p>
 
-              {/* Official Diploma / Certificate Document Image */}
               {selectedCert.certificateImageUrl && (
                 <div className="mb-6 rounded-xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-50 group/img relative flex items-center justify-center">
                   <img
@@ -261,7 +244,6 @@ export const CertificatesSection: React.FC = () => {
                 </div>
               )}
 
-              {/* Footer */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-neutral-200">
                 <div className="flex items-center justify-between w-full sm:w-auto gap-4">
                   {renderHubSpotLogo()}
@@ -280,9 +262,9 @@ export const CertificatesSection: React.FC = () => {
                     type="button"
                     id="btn-close-cert-modal-bottom"
                     onClick={() => setSelectedCert(null)}
-                    className="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-semibold text-neutral-700 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#050B0D] hover:bg-[#092B2B] border border-[#063C38] transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                   >
-                    <X className="w-4 h-4 text-neutral-600" />
+                    <X className="w-4 h-4 text-[#D7FF4F]" />
                     <span>Close Screen</span>
                   </button>
                   <div className="hidden sm:block text-right">

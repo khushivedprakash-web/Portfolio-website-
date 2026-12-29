@@ -30,7 +30,7 @@ export const BackToTop: React.FC = () => {
     <button
       id="back-to-top-btn"
       onClick={scrollToTop}
-      className="fixed bottom-6 right-6 z-40 w-11 h-11 bg-[#0284c7] hover:bg-[#0369a1] text-white flex items-center justify-center rounded-md shadow-lg shadow-black/50 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer animate-in fade-in duration-200"
+      className="fixed bottom-6 right-6 z-40 w-11 h-11 bg-[#D7FF4F] hover:bg-[#c5f035] text-[#050B0D] border border-[#D7FF4F] flex items-center justify-center rounded-lg shadow-lg shadow-black/60 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer animate-in fade-in duration-200"
       aria-label="Scroll back to top"
       title="Back to Top"
     >

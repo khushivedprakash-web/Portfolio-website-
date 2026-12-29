@@ -103,7 +103,7 @@ export const toolsData: ToolItem[] = [
     name: 'Canva AI',
     category: 'Visual Design & Generative Media',
     borderGradient: 'from-cyan-400 via-blue-500 to-fuchsia-500',
-    bgGradient: 'bg-gradient-to-br from-cyan-600 via-blue-600 to-purple-700',
+    bgGradient: 'bg-gradient-to-br from-cyan-600 via-teal-600 to-[#063C38]',
     textColor: 'text-white',
     description: 'AI-assisted brand graphics, social media creatives & marketing visuals',
     imageUrl: allImages.tools.canva,

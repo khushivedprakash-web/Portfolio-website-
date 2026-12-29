@@ -24,22 +24,18 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
   const [position, setPosition] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [imageLoaded, setImageLoaded] = useState<boolean>(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
 
-  // Reset parameters when a new image is loaded or opened
   useEffect(() => {
     if (isOpen) {
       setZoom(1);
       setRotation(0);
       setPosition({ x: 0, y: 0 });
-      setImageLoaded(false);
     }
   }, [isOpen, imageUrl]);
 
-  // Handle ESC key to close
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -69,7 +65,6 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
     setIsDragging(false);
   };
 
-  // Touch support for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length === 1) {
       setIsDragging(true);
@@ -127,9 +122,8 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // Define standard output dimensions based on aspect ratio
       let targetWidth = 1280;
-      let targetHeight = 720; // default 16:9
+      let targetHeight = 720;
 
       if (aspectRatio === '4:3') {
         targetWidth = 1200;
@@ -142,18 +136,12 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
       canvas.width = targetWidth;
       canvas.height = targetHeight;
 
-      // Fill canvas background
-      ctx.fillStyle = '#07010e';
+      ctx.fillStyle = '#050B0D';
       ctx.fillRect(0, 0, targetWidth, targetHeight);
 
-      // Save context state
       ctx.save();
-
-      // Move origin to canvas center
       ctx.translate(targetWidth / 2, targetHeight / 2);
 
-      // Apply user transforms
-      // Scale position offset according to crop box size vs canvas resolution
       const container = containerRef.current;
       const scaleFactor = container ? targetWidth / container.clientWidth : 1;
 
@@ -161,7 +149,6 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
       ctx.rotate((rotation * Math.PI) / 180);
       ctx.scale(zoom, zoom);
 
-      // Calculate base image dimensions to fit or cover
       const imgAspect = img.naturalWidth / img.naturalHeight;
       const targetAspect = targetWidth / targetHeight;
 
@@ -197,45 +184,42 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
   return (
     <div
       id="image-cropper-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#050B0D]/85 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
         id="image-cropper-modal-container"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl bg-[#150428] border border-purple-800/90 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-pink-950/60 max-h-[95vh] flex flex-col"
+        className="relative w-full max-w-3xl bg-[#092B2B] border border-[#063C38] rounded-2xl p-4 sm:p-6 shadow-2xl shadow-black/80 max-h-[95vh] flex flex-col"
       >
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-purple-900/60 shrink-0">
+        <div className="flex items-center justify-between pb-3 border-b border-[#063C38] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-pink-600/20 border border-pink-500/40 flex items-center justify-center text-pink-400">
+            <div className="w-8 h-8 rounded-lg bg-[#063C38] border border-[#D7FF4F]/30 flex items-center justify-center text-[#D7FF4F]">
               <Crop className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
-                Crop & Position Image
+                Crop &amp; Position Image
               </h3>
-              <p className="text-xs text-purple-300 truncate max-w-[280px] sm:max-w-md">
+              <p className="text-xs text-[#A6ADAD] truncate max-w-[280px] sm:max-w-md">
                 {imageTitle}
               </p>
             </div>
           </div>
-          {/* Prominent Cross Button to leave current screen */}
           <button
             id="close-cropper-modal-btn"
             onClick={onClose}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-black/85 hover:bg-pink-600 text-white border-2 border-purple-400/60 hover:border-pink-300 shadow-xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#050B0D] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/25 hover:border-[#D7FF4F] shadow-xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer group"
             aria-label="Close cropper screen"
             title="Close (Esc)"
           >
-            <X className="w-5 h-5 text-purple-100 group-hover:text-white transition-colors" />
+            <X className="w-5 h-5 transition-colors" />
           </button>
         </div>
 
-        {/* Aspect Ratio Selector */}
         <div className="flex flex-wrap items-center justify-between gap-2 py-3 shrink-0">
-          <div className="flex items-center gap-1.5 bg-black/50 p-1 rounded-xl border border-purple-900/60">
-            <span className="text-[11px] font-semibold text-purple-300 px-2 uppercase tracking-wider">
+          <div className="flex items-center gap-1.5 bg-[#050B0D] p-1 rounded-xl border border-[#063C38]">
+            <span className="text-[11px] font-semibold text-[#A6ADAD] px-2 uppercase tracking-wider">
               Ratio:
             </span>
             {(['16:9', '4:3', '1:1', 'free'] as AspectRatioType[]).map((ratio) => (
@@ -245,8 +229,8 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
                 onClick={() => setAspectRatio(ratio)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   aspectRatio === ratio
-                    ? 'bg-pink-600 text-white shadow-md'
-                    : 'text-purple-300 hover:text-white hover:bg-purple-900/40'
+                    ? 'bg-[#D7FF4F] text-[#050B0D] shadow-md'
+                    : 'text-[#A6ADAD] hover:text-white hover:bg-[#063C38]'
                 }`}
               >
                 {ratio === '16:9' ? '16:9 (Card)' : ratio}
@@ -254,14 +238,13 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1 text-xs text-purple-300/80">
-            <Move className="w-3.5 h-3.5 text-pink-400" />
-            <span>Click & drag to reposition</span>
+          <div className="flex items-center gap-1 text-xs text-[#A6ADAD]">
+            <Move className="w-3.5 h-3.5 text-[#D7FF4F]" />
+            <span>Click &amp; drag to reposition</span>
           </div>
         </div>
 
-        {/* Interactive Crop Viewport Canvas */}
-        <div className="relative w-full flex-grow flex items-center justify-center bg-black/90 rounded-xl overflow-hidden border border-purple-900/70 p-2 sm:p-4 my-1 select-none">
+        <div className="relative w-full flex-grow flex items-center justify-center bg-[#050B0D] rounded-xl overflow-hidden border border-[#063C38] p-2 sm:p-4 my-1 select-none">
           <div
             ref={containerRef}
             id="cropper-viewport-frame"
@@ -272,9 +255,8 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
-            className={`relative w-full max-w-xl ${getAspectDimensions()} mx-auto rounded-lg overflow-hidden cursor-grab active:cursor-grabbing border-2 border-dashed border-pink-500/80 bg-neutral-950 shadow-inner`}
+            className={`relative w-full max-w-xl ${getAspectDimensions()} mx-auto rounded-lg overflow-hidden cursor-grab active:cursor-grabbing border-2 border-dashed border-[#D7FF4F]/75 bg-[#050B0D] shadow-inner`}
           >
-            {/* Rule of Thirds Grid Overlay */}
             <div className="absolute inset-0 pointer-events-none grid grid-cols-3 grid-rows-3 z-20 border border-white/20">
               <div className="border-r border-b border-white/15" />
               <div className="border-r border-b border-white/15" />
@@ -287,7 +269,6 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
               <div />
             </div>
 
-            {/* Transformable Image Container */}
             <div
               className="absolute inset-0 flex items-center justify-center pointer-events-none transition-transform duration-75"
               style={{
@@ -299,7 +280,6 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
                 src={imageUrl}
                 alt="Crop preview"
                 referrerPolicy="no-referrer"
-                onLoad={() => setImageLoaded(true)}
                 className="max-w-none w-full h-full object-cover select-none pointer-events-none"
                 draggable={false}
               />
@@ -307,16 +287,14 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
           </div>
         </div>
 
-        {/* Controls Toolbar */}
-        <div className="pt-3 pb-1 border-t border-purple-900/60 shrink-0 space-y-3">
+        <div className="pt-3 pb-1 border-t border-[#063C38] shrink-0 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            {/* Zoom Slider */}
             <div className="flex items-center gap-2 flex-grow max-w-xs">
               <button
                 type="button"
                 id="cropper-zoom-out-btn"
                 onClick={handleZoomOut}
-                className="p-1.5 rounded-lg bg-black/60 hover:bg-purple-900/60 text-purple-300 hover:text-white border border-purple-800/60 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#050B0D] hover:bg-[#063C38] text-white border border-[#063C38] transition-colors cursor-pointer"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-4 h-4" />
@@ -329,32 +307,31 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
                 step="0.05"
                 value={zoom}
                 onChange={(e) => setZoom(parseFloat(e.target.value))}
-                className="w-full h-1.5 bg-purple-950 rounded-lg appearance-none cursor-pointer accent-pink-500"
+                className="w-full h-1.5 bg-[#050B0D] rounded-lg appearance-none cursor-pointer accent-[#D7FF4F]"
               />
               <button
                 type="button"
                 id="cropper-zoom-in-btn"
                 onClick={handleZoomIn}
-                className="p-1.5 rounded-lg bg-black/60 hover:bg-purple-900/60 text-purple-300 hover:text-white border border-purple-800/60 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#050B0D] hover:bg-[#063C38] text-white border border-[#063C38] transition-colors cursor-pointer"
                 title="Zoom In"
               >
                 <ZoomIn className="w-4 h-4" />
               </button>
-              <span className="text-[11px] font-mono font-semibold text-pink-300 w-10 text-right">
+              <span className="text-[11px] font-mono font-semibold text-[#D7FF4F] w-10 text-right tabular-nums">
                 {Math.round(zoom * 100)}%
               </span>
             </div>
 
-            {/* Transform Buttons */}
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 id="cropper-rotate-btn"
                 onClick={handleRotate}
-                className="px-3 py-1.5 rounded-xl bg-black/60 hover:bg-purple-900/60 text-purple-200 hover:text-white border border-purple-800/60 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#050B0D] hover:bg-[#063C38] text-white border border-[#063C38] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Rotate 90 degrees"
               >
-                <RotateCw className="w-3.5 h-3.5 text-pink-400" />
+                <RotateCw className="w-3.5 h-3.5 text-[#D7FF4F]" />
                 <span>Rotate</span>
               </button>
 
@@ -362,7 +339,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
                 type="button"
                 id="cropper-reset-btn"
                 onClick={handleReset}
-                className="px-3 py-1.5 rounded-xl bg-black/60 hover:bg-purple-900/60 text-purple-300 hover:text-white border border-purple-800/60 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#050B0D] hover:bg-[#063C38] text-[#A6ADAD] hover:text-white border border-[#063C38] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Reset position & zoom"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -371,22 +348,21 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
             </div>
           </div>
 
-          {/* Action Footer */}
-          <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-3 border-t border-purple-900/40">
+          <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-3 border-t border-[#063C38]">
             <button
               type="button"
               id="cropper-cancel-btn"
               onClick={onClose}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-purple-200 hover:text-white bg-purple-950/80 hover:bg-purple-900 border border-purple-800/60 transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#050B0D] hover:bg-[#063C38] border border-white/25 hover:border-[#D7FF4F] transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
             >
-              <X className="w-4 h-4 text-pink-400" />
+              <X className="w-4 h-4 text-[#D7FF4F]" />
               <span>Close Screen</span>
             </button>
             <button
               type="button"
               id="cropper-apply-btn"
               onClick={generateCroppedImage}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-pink-600 hover:bg-pink-500 shadow-lg shadow-pink-950 border border-pink-400/50 transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-105 active:scale-95"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-105 active:scale-95"
             >
               <Check className="w-4 h-4" />
               <span>Apply Crop</span>

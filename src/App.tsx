@@ -52,7 +52,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#120824] text-white flex flex-col selection:bg-pink-500 selection:text-white">
+    <div className="min-h-screen bg-[#050B0D] text-white flex flex-col selection:bg-[#D7FF4F] selection:text-[#050B0D]">
       {/* Top sticky navigation */}
       <Navbar onOpenContact={handleOpenContact} onOpenResume={handleOpenResume} />
 
