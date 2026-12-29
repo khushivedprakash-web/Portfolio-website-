@@ -1,24 +1,54 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Sparkles, X, CheckCircle2, ArrowRight, Upload, Image as ImageIcon, FileSpreadsheet, FileText } from 'lucide-react';
-import { portfolioProjects } from '../data/portfolioData';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Sparkles,
+  X,
+  CheckCircle2,
+  ArrowRight,
+  Upload,
+  Image as ImageIcon,
+  FileSpreadsheet,
+  FileText,
+  Instagram,
+} from 'lucide-react';
+import { portfolioProjects, personalInfo } from '../data/portfolioData';
 import { ProjectItem, ExcelSheetData } from '../types';
 import { ImageCropperModal } from './ImageCropperModal';
 import { ExcelSheetViewer } from './ExcelSheetViewer';
 import { downloadAuditPdf } from '../utils/generateAuditPdf';
+import worldMapBg from '../assets/images/portfolio_worldmap_dots_1798564563165.jpg';
 
 interface ProjectsSectionProps {
   onOpenContact: (presetService?: string) => void;
 }
 
 type CategoryType = 'Websites' | 'SEO Audits' | 'Socia Media Pages';
+type ViewportTier = 'mobile' | 'tablet' | 'desktop';
+
+// Ensures AI Humanizer is centered with Brandnex (left inner) & Dentist Solutions (right inner)
+const WEBSITE_COVERFLOW_ORDER = [
+  'typing-master',
+  'any2digital-website',
+  'ai-humanizer',
+  'brandnex-dentists-landing',
+  'computer-coaching',
+];
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact }) => {
   const [activeTab, setActiveTab] = useState<CategoryType>('Websites');
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [currentIndex, setCurrentIndex] = useState<number>(2);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [modalViewMode, setModalViewMode] = useState<'image' | 'excel' | 'pdf'>('excel');
   const [cardViewModes, setCardViewModes] = useState<Record<string, 'image' | 'excel'>>({});
   const [notification, setNotification] = useState<string | null>(null);
+  const [viewportTier, setViewportTier] = useState<ViewportTier>(() => {
+    if (typeof window === 'undefined') return 'desktop';
+    if (window.innerWidth < 640) return 'mobile';
+    if (window.innerWidth < 1024) return 'tablet';
+    return 'desktop';
+  });
 
   const [cropperTarget, setCropperTarget] = useState<{
     projectId: string;
@@ -29,6 +59,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeProjectIdForImageRef = useRef<string | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   const [projects, setProjects] = useState<ProjectItem[]>(() => {
     try {
@@ -46,11 +77,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                   title: defaultMatch.title,
                   excelData: defaultMatch.excelData,
                   pdfUrl: defaultMatch.pdfUrl,
-                  image: (p.id.startsWith('social-') || ((p.id === 'any2digital-website' || p.id === 'brandnex-dentists-landing' || p.id.startsWith('seo-audit-')) && !p.image?.startsWith('data:')) || !p.image) ? defaultMatch.image : p.image,
+                  image:
+                    p.id.startsWith('social-') ||
+                    ((p.id === 'any2digital-website' ||
+                      p.id === 'brandnex-dentists-landing' ||
+                      p.id.startsWith('seo-audit-')) &&
+                      !p.image?.startsWith('data:')) ||
+                    !p.image
+                      ? defaultMatch.image
+                      : p.image,
                   link: defaultMatch.link || p.link,
                   description: defaultMatch.description,
                   metrics: defaultMatch.metrics,
-                  tags: defaultMatch.tags
+                  tags: defaultMatch.tags,
                 };
               }
               return p;
@@ -65,6 +104,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     }
     return portfolioProjects;
   });
+
+  useEffect(() => {
+    const updateTier = () => {
+      if (window.innerWidth < 640) setViewportTier('mobile');
+      else if (window.innerWidth < 1024) setViewportTier('tablet');
+      else setViewportTier('desktop');
+    };
+    window.addEventListener('resize', updateTier);
+    return () => window.removeEventListener('resize', updateTier);
+  }, []);
 
   const saveProjects = (updated: ProjectItem[]) => {
     setProjects(updated);
@@ -112,11 +161,35 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     { id: 'Socia Media Pages', label: 'Socia Media Pages' },
   ];
 
-  const tabProjects = projects.filter((p) => p.category === activeTab);
+  const tabProjects = useMemo(() => {
+    const filtered = projects.filter((p) => p.category === activeTab);
+    if (activeTab === 'Websites') {
+      return [...filtered].sort((a, b) => {
+        const idxA = WEBSITE_COVERFLOW_ORDER.indexOf(a.id);
+        const idxB = WEBSITE_COVERFLOW_ORDER.indexOf(b.id);
+        const rankA = idxA === -1 ? 999 : idxA;
+        const rankB = idxB === -1 ? 999 : idxB;
+        return rankA - rankB;
+      });
+    }
+    return filtered;
+  }, [projects, activeTab]);
 
   const handleTabChange = (tab: CategoryType) => {
     setActiveTab(tab);
-    setCurrentIndex(0);
+    if (tab === 'Websites') {
+      const centerIdx = projects
+        .filter((p) => p.category === 'Websites')
+        .sort((a, b) => {
+          const iA = WEBSITE_COVERFLOW_ORDER.indexOf(a.id);
+          const iB = WEBSITE_COVERFLOW_ORDER.indexOf(b.id);
+          return (iA === -1 ? 999 : iA) - (iB === -1 ? 999 : iB);
+        })
+        .findIndex((p) => p.id === 'ai-humanizer');
+      setCurrentIndex(centerIdx >= 0 ? centerIdx : 0);
+    } else {
+      setCurrentIndex(0);
+    }
   };
 
   const prevSlide = () => {
@@ -128,10 +201,24 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   };
 
   useEffect(() => {
-    if (currentIndex >= tabProjects.length) {
+    if (tabProjects.length > 0 && currentIndex >= tabProjects.length) {
       setCurrentIndex(0);
     }
   }, [tabProjects.length, currentIndex]);
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0) prevSlide();
+      else nextSlide();
+    }
+  };
 
   const triggerImageUploadFor = (projectId: string, e?: React.MouseEvent) => {
     if (e) {
@@ -147,7 +234,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
     if (!file || !projectId) return;
 
     if (!file.type.startsWith('image/')) {
-      alert('Please upload a valid image file (PNG, JPG, WebP, etc.).');
+      setNotification('Please upload a valid image file (PNG, JPG, WebP, etc.).');
       return;
     }
 
@@ -171,26 +258,119 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
   const handleApplyCrop = (croppedDataUrl: string) => {
     if (!cropperTarget) return;
     const { projectId } = cropperTarget;
-    const updated = projects.map((p) => (p.id === projectId ? { ...p, image: croppedDataUrl } : p));
+    const updated = projects.map((p) =>
+      p.id === projectId ? { ...p, image: croppedDataUrl } : p
+    );
     saveProjects(updated);
-    setSelectedProject((prev) => (prev && prev.id === projectId ? { ...prev, image: croppedDataUrl } : prev));
+    setSelectedProject((prev) =>
+      prev && prev.id === projectId ? { ...prev, image: croppedDataUrl } : prev
+    );
     setNotification('Cropped image applied successfully!');
     setCropperTarget(null);
   };
 
+  // Compute circular shortest signed offset from currentIndex
+  const getRelativeOffset = (idx: number, active: number, total: number) => {
+    if (total <= 1) return 0;
+    let diff = idx - active;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
+
+  const getCoverflowCardStyle = (offset: number): React.CSSProperties => {
+    const abs = Math.abs(offset);
+    const sign = offset < 0 ? -1 : 1;
+
+    const offsets =
+      viewportTier === 'mobile'
+        ? { x1: 52, x2: 86, z1: -70, z2: -150, s1: 0.87, s2: 0.76, r1: 12, r2: 18, o1: 0.6, o2: 0.28 }
+        : viewportTier === 'tablet'
+        ? { x1: 185, x2: 310, z1: -65, z2: -165, s1: 0.85, s2: 0.72, r1: 16, r2: 24, o1: 0.9, o2: 0.58 }
+        : { x1: 245, x2: 435, z1: -75, z2: -185, s1: 0.87, s2: 0.74, r1: 17, r2: 26, o1: 0.95, o2: 0.76 };
+
+    if (abs === 0) {
+      return {
+        transform: 'translate(-50%, -50%) translate3d(0px, 0px, 55px) scale(1) rotateY(0deg)',
+        zIndex: 40,
+        opacity: 1,
+        filter: 'brightness(1)',
+        boxShadow: '0 32px 95px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(215, 255, 79, 0.28)',
+      };
+    }
+
+    if (abs === 1) {
+      return {
+        transform: `translate(-50%, -50%) translate3d(${sign * offsets.x1}px, 8px, ${offsets.z1}px) scale(${offsets.s1}) rotateY(${-sign * offsets.r1}deg)`,
+        zIndex: 28,
+        opacity: offsets.o1,
+        filter: 'brightness(0.86)',
+        boxShadow: '0 22px 60px rgba(0, 0, 0, 0.72)',
+      };
+    }
+
+    if (abs === 2) {
+      return {
+        transform: `translate(-50%, -50%) translate3d(${sign * offsets.x2}px, 18px, ${offsets.z2}px) scale(${offsets.s2}) rotateY(${-sign * offsets.r2}deg)`,
+        zIndex: 14,
+        opacity: offsets.o2,
+        filter: 'brightness(0.68)',
+        boxShadow: '0 16px 40px rgba(0, 0, 0, 0.65)',
+      };
+    }
+
+    return {
+      transform: `translate(-50%, -50%) translate3d(${sign * (offsets.x2 + 120)}px, 24px, -240px) scale(0.62) rotateY(${-sign * 30}deg)`,
+      zIndex: 5,
+      opacity: 0,
+      pointerEvents: 'none',
+    };
+  };
+
+  const openProjectModal = (project: ProjectItem) => {
+    setModalViewMode(project.pdfUrl ? 'pdf' : project.excelData ? 'excel' : 'image');
+    setSelectedProject(project);
+  };
+
+  const useCoverflow = tabProjects.length >= 3;
+
   return (
     <section
       id="portfolio"
-      className="relative py-20 sm:py-28 bg-gradient-to-b from-[#071D1E] via-[#092B2B]/65 to-[#050B0D] text-white overflow-hidden border-t border-[#063C38]"
+      className="relative py-20 sm:py-24 lg:py-28 bg-[#050B0D] text-white overflow-x-hidden border-t border-[#063C38]"
     >
-      {/* Background ambient emerald lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] bg-[#063C38]/40 blur-[150px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[300px] bg-[#092B2B]/50 blur-[130px] pointer-events-none rounded-full" />
+      {/* Textured Dark Background with Subtle Dot-Matrix World Map */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+      >
+        <img
+          src={worldMapBg}
+          alt=""
+          className="w-full h-full object-cover object-center opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050B0D]/90 via-[#050B0D]/45 to-[#050B0D]/95" />
+        {/* Warm bronze + deep emerald cinematic ambient backlighting */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48rem] h-[24rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(148,108,68,0.22),rgba(6,60,56,0.28)_48%,transparent_75%)] blur-[70px]" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+      {/* Subtle top-right social presentation icon */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div className="flex justify-end mb-2 sm:mb-0 sm:absolute sm:top-0 sm:right-8">
+          <a
+            href={personalInfo.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Khushi on Instagram"
+            title="Instagram Portfolio"
+            className="w-9 h-9 rounded-full bg-[#050B0D]/70 hover:bg-[#D7FF4F] text-white/85 hover:text-[#050B0D] border border-white/15 hover:border-[#D7FF4F] backdrop-blur-md flex items-center justify-center transition-all duration-200"
+          >
+            <Instagram className="w-4 h-4" />
+          </a>
+        </div>
+
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <p
             id="portfolio-sublabel"
             className="text-xs sm:text-sm font-extrabold tracking-[0.25em] text-[#D7FF4F] uppercase mb-3 inline-block"
@@ -204,10 +384,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
             MY RECENT <span className="text-[#D7FF4F]">WORK</span>
           </h2>
 
-          {/* Filter Pills */}
+          {/* Filter Tabs */}
           <div
             id="portfolio-filter-tabs"
-            className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8"
+            className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mt-7"
           >
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -215,11 +395,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                 <button
                   key={tab.id}
                   id={`tab-${tab.id.toLowerCase().replace(/\s+/g, '-')}`}
+                  type="button"
                   onClick={() => handleTabChange(tab.id)}
-                  className={`px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-2 ${
+                  className={`px-5 sm:px-7 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer border ${
                     isActive
                       ? 'bg-[#D7FF4F] text-[#050B0D] border-[#D7FF4F] shadow-xl shadow-black/40 scale-105'
-                      : 'bg-[#050B0D]/80 text-white border-white/35 hover:border-[#D7FF4F] hover:text-[#D7FF4F]'
+                      : 'bg-[#050B0D]/75 text-white border-white/25 hover:border-[#D7FF4F] hover:text-[#D7FF4F] backdrop-blur-sm'
                   }`}
                 >
                   {tab.label}
@@ -229,7 +410,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
             <a
               href="#certificates"
               id="tab-certificates-link"
-              className="px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-2 bg-[#092B2B]/80 text-white border-[#063C38] hover:bg-[#063C38] hover:text-[#D7FF4F] hover:border-[#D7FF4F] flex items-center gap-1.5"
+              className="px-5 sm:px-7 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer border bg-[#092B2B]/80 text-white border-[#063C38] hover:bg-[#063C38] hover:text-[#D7FF4F] hover:border-[#D7FF4F] flex items-center gap-1.5 backdrop-blur-sm"
             >
               <span>Certificates</span>
             </a>
@@ -241,6 +422,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
               <CheckCircle2 className="w-3.5 h-3.5 text-[#D7FF4F] shrink-0" />
               <span>{notification}</span>
               <button
+                type="button"
                 onClick={() => setNotification(null)}
                 className="ml-1 p-0.5 rounded-full hover:bg-[#092B2B] text-[#D7FF4F] hover:text-white transition-colors cursor-pointer"
                 title="Dismiss"
@@ -251,50 +433,166 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
           )}
         </div>
 
-        {/* Carousel Container */}
-        <div className="relative mt-8 sm:mt-12 group">
-          
-          {/* Previous Arrow Button */}
+        {/* Carousel Showcase Container */}
+        <div className="relative mt-4 sm:mt-6">
+          {/* Far Left Circular Arrow */}
           <button
             id="portfolio-carousel-prev-btn"
+            type="button"
             onClick={prevSlide}
-            className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#050B0D]/90 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border-2 border-white/60 hover:border-[#D7FF4F] flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
+            className="absolute left-0 sm:left-2 lg:left-4 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050B0D]/80 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/40 hover:border-[#D7FF4F] flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
             aria-label="Previous work item"
             title="Previous Project"
           >
-            <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5]" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
           </button>
 
-          {/* Next Arrow Button */}
+          {/* Far Right Circular Arrow */}
           <button
             id="portfolio-carousel-next-btn"
+            type="button"
             onClick={nextSlide}
-            className="absolute -right-3 sm:-right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#050B0D]/90 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border-2 border-white/60 hover:border-[#D7FF4F] flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
+            className="absolute right-0 sm:right-2 lg:right-4 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#050B0D]/80 hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/40 hover:border-[#D7FF4F] flex items-center justify-center shadow-2xl shadow-black/80 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md"
             aria-label="Next work item"
             title="Next Project"
           >
-            <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5]" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
           </button>
 
-          {/* Carousel Viewport */}
-          <div className="overflow-hidden px-1 py-4">
+          {useCoverflow ? (
+            /* 3D Layered Horizontal Overlapping Coverflow Stage */
             <div
               ref={carouselTrackRef}
               id="portfolio-carousel-track"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch transition-transform duration-500 ease-out"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative w-full h-[465px] sm:h-[495px] lg:h-[520px] select-none"
+              style={{ perspective: '1400px' }}
             >
-              {tabProjects.map((project) => (
-                <div
+              <div
+                className="relative w-full h-full"
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                {tabProjects.map((project, idx) => {
+                  const offset = getRelativeOffset(idx, currentIndex, tabProjects.length);
+                  const isCenter = offset === 0;
+                  const cardStyle = getCoverflowCardStyle(offset);
+                  const isWebsiteCard = project.category === 'Websites';
+
+                  return (
+                    <article
+                      key={project.id}
+                      id={`carousel-item-${project.id}`}
+                      onClick={() => {
+                        if (isCenter) {
+                          openProjectModal(project);
+                        } else {
+                          setCurrentIndex(idx);
+                        }
+                      }}
+                      style={{
+                        ...cardStyle,
+                        position: 'absolute',
+                        top: '50%',
+                        left: '50%',
+                        transition:
+                          'transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease, filter 480ms ease, box-shadow 480ms ease',
+                      }}
+                      className={`group w-[290px] sm:w-[345px] lg:w-[385px] rounded-2xl overflow-hidden bg-white text-[#081214] flex flex-col cursor-pointer ${
+                        isCenter ? 'ring-1 ring-[#D7FF4F]/40' : 'ring-1 ring-black/15'
+                      }`}
+                    >
+                      {/* Top Rounded Website Screenshot Preview */}
+                      <div className="relative w-full h-[195px] sm:h-[218px] lg:h-[235px] overflow-hidden bg-[#F1F4F4] border-b border-black/10 shrink-0">
+                        <img
+                          id={`project-img-${project.id}`}
+                          src={project.image}
+                          alt={project.title}
+                          referrerPolicy="no-referrer"
+                          className={`w-full h-full transition-transform duration-700 ease-out ${
+                            isWebsiteCard
+                              ? 'object-cover object-top'
+                              : 'object-contain object-center bg-[#091214]'
+                          } ${isCenter ? 'group-hover:scale-[1.03]' : ''}`}
+                          draggable={false}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/12 to-transparent"
+                        />
+                      </div>
+
+                      {/* Crisp White Card Details */}
+                      <div className="p-4 sm:p-5 bg-white flex flex-col justify-between flex-1 text-left">
+                        <div>
+                          <div className="flex items-start justify-between gap-2 mb-1.5">
+                            <h3 className="text-[15px] sm:text-lg font-extrabold text-[#071316] leading-snug line-clamp-2 group-hover:text-[#063C38] transition-colors">
+                              {project.title}
+                            </h3>
+                            {project.link && isCenter && (
+                              <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                title={`Open live site: ${project.link}`}
+                                className="p-1.5 rounded-lg bg-[#EEF4F2] hover:bg-[#063C38] text-[#063C38] hover:text-[#D7FF4F] border border-[#063C38]/15 transition-all shrink-0 cursor-pointer"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            )}
+                          </div>
+
+                          <p className="text-xs sm:text-[13px] text-[#4A575A] leading-relaxed line-clamp-3">
+                            {project.description}
+                          </p>
+                        </div>
+
+                        {/* Metadata Pill Tags */}
+                        {project.tags && project.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-3.5 pt-3 border-t border-black/8">
+                            {project.tags.slice(0, 5).map((tag, tIdx) => (
+                              <span
+                                key={tIdx}
+                                className={`text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                                  tIdx === 0 && isCenter
+                                    ? 'bg-[#063C38] text-[#D7FF4F] border-[#063C38]'
+                                    : 'bg-[#F1F5F4] text-[#0A2624] border-[#063C38]/15'
+                                }`}
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            /* Clean Crisp White Side-by-Side Deck for 2 SEO Audit Cards */
+            <div
+              id="portfolio-carousel-track"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto px-2 sm:px-10 py-4 items-stretch"
+            >
+              {tabProjects.map((project, idx) => (
+                <article
                   key={project.id}
                   id={`carousel-item-${project.id}`}
                   onClick={() => {
-                    setModalViewMode(project.pdfUrl ? 'pdf' : project.excelData ? 'excel' : 'image');
-                    setSelectedProject(project);
+                    setCurrentIndex(idx);
+                    openProjectModal(project);
                   }}
-                  className="group relative flex flex-col bg-[#050B0D] rounded-xl overflow-hidden border border-[#063C38] hover:border-[#D7FF4F]/70 shadow-2xl shadow-black/70 transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
+                  className={`group relative flex flex-col bg-white text-[#081214] rounded-2xl overflow-hidden shadow-2xl shadow-black/75 transition-all duration-300 cursor-pointer hover:-translate-y-1.5 ${
+                    currentIndex === idx
+                      ? 'ring-2 ring-[#D7FF4F]/70'
+                      : 'ring-1 ring-black/15 hover:ring-[#D7FF4F]/50'
+                  }`}
                 >
-                  {/* Image Preview Container */}
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#050B0D] border-b border-[#063C38] flex items-center justify-center">
+                  {/* Image / Excel Preview Container */}
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#0A1315] border-b border-black/10 flex items-center justify-center">
                     {project.excelData && cardViewModes[project.id] === 'excel' ? (
                       <ExcelSheetViewer data={project.excelData} compact />
                     ) : (
@@ -307,16 +605,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                       />
                     )}
 
-                    {/* Excel View / Image Toggle if excelData exists */}
+                    {/* Excel / Image Toggle */}
                     {project.excelData && (
                       <div
-                        className="absolute top-2 right-2 z-20 flex items-center bg-[#050B0D]/90 rounded-md border border-[#063C38] p-0.5 shadow-lg backdrop-blur-sm"
+                        className="absolute top-2.5 right-2.5 z-20 flex items-center bg-[#050B0D]/90 rounded-md border border-[#063C38] p-0.5 shadow-lg backdrop-blur-sm"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
                           type="button"
-                          onClick={() => setCardViewModes((prev) => ({ ...prev, [project.id]: 'image' }))}
-                          className={`px-2 py-0.5 text-[10px] font-bold rounded transition-colors ${
+                          onClick={() =>
+                            setCardViewModes((prev) => ({ ...prev, [project.id]: 'image' }))
+                          }
+                          className={`px-2 py-0.5 text-[10px] font-bold rounded transition-colors cursor-pointer ${
                             cardViewModes[project.id] !== 'excel'
                               ? 'bg-[#092B2B] text-white shadow'
                               : 'text-[#A6ADAD] hover:text-white'
@@ -327,8 +627,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                         </button>
                         <button
                           type="button"
-                          onClick={() => setCardViewModes((prev) => ({ ...prev, [project.id]: 'excel' }))}
-                          className={`px-2 py-0.5 text-[10px] font-bold rounded flex items-center gap-1 transition-colors ${
+                          onClick={() =>
+                            setCardViewModes((prev) => ({ ...prev, [project.id]: 'excel' }))
+                          }
+                          className={`px-2 py-0.5 text-[10px] font-bold rounded flex items-center gap-1 transition-colors cursor-pointer ${
                             cardViewModes[project.id] === 'excel'
                               ? 'bg-[#D7FF4F] text-[#050B0D] shadow'
                               : 'text-[#D7FF4F] hover:text-white'
@@ -342,21 +644,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                     )}
                   </div>
 
-                  {/* Card Bottom Box */}
-                  <div className="p-5 sm:p-6 bg-[#061315] flex flex-col flex-grow justify-between text-left">
+                  {/* Card Details */}
+                  <div className="p-5 sm:p-6 bg-white flex flex-col flex-grow justify-between text-left">
                     <div>
-                      {/* Metric Tag */}
                       {project.metrics && (
                         <div className="mb-2.5">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-[#D7FF4F] bg-[#063C38]/70 border border-[#D7FF4F]/25">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#D7FF4F] shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-[#063C38] bg-[#E8F3EE] border border-[#063C38]/15">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#063C38] shrink-0" />
                             <span className="truncate">{project.metrics}</span>
                           </span>
                         </div>
                       )}
 
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-[#D7FF4F] transition-colors leading-snug">
+                        <h3 className="text-lg sm:text-xl font-extrabold text-[#071316] group-hover:text-[#063C38] transition-colors leading-snug">
                           {project.title}
                         </h3>
                         {project.link && (
@@ -366,24 +667,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             title={`Open live site: ${project.link}`}
-                            className="p-1.5 rounded-lg bg-[#092B2B] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-[#063C38] hover:border-[#D7FF4F] transition-all shrink-0 cursor-pointer"
+                            className="p-1.5 rounded-lg bg-[#EEF4F2] hover:bg-[#063C38] text-[#063C38] hover:text-[#D7FF4F] border border-[#063C38]/15 transition-all shrink-0 cursor-pointer"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         )}
                       </div>
-                      <p className="text-sm text-[#A6ADAD] font-medium leading-relaxed line-clamp-3">
+                      <p className="text-sm text-[#4A575A] leading-relaxed line-clamp-3">
                         {project.description}
                       </p>
                     </div>
 
-                    {/* Tags */}
                     {project.tags && project.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-[#063C38]/60">
+                      <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-black/8">
                         {project.tags.map((tag, tIdx) => (
                           <span
                             key={tIdx}
-                            className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#092B2B] text-white/90 border border-[#063C38]"
+                            className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F1F5F4] text-[#0A2624] border border-[#063C38]/15"
                           >
                             {tag}
                           </span>
@@ -391,84 +691,99 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                       </div>
                     )}
 
-                    {/* Direct PDF & Report Actions inside Card Bottom Box */}
-                    {(project.pdfUrl || project.excelData || project.category === 'SEO Audits') && (
-                      <div
-                        className="mt-4 pt-3 border-t border-[#063C38]/60 flex items-center justify-between gap-2"
-                        onClick={(e) => e.stopPropagation()}
+                    {/* Direct PDF & Report Actions */}
+                    <div
+                      className="mt-4 pt-3 border-t border-black/8 flex items-center justify-between gap-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setModalViewMode(project.pdfUrl ? 'pdf' : 'image');
+                          setSelectedProject(project);
+                        }}
+                        className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-[#050B0D] bg-[#EEF4F2] hover:bg-[#063C38] hover:text-white border border-[#063C38]/20 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
+                        <ImageIcon className="w-3.5 h-3.5" />
+                        <span>{project.pdfUrl ? 'View PDF' : 'View Report'}</span>
+                      </button>
+                      {project.pdfUrl ? (
+                        <a
+                          href={project.pdfUrl}
+                          download="Shanti_Sahyog_Humanised_SEO_Audit.pdf"
+                          className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>PDF Report</span>
+                        </a>
+                      ) : (
                         <button
                           type="button"
-                          onClick={() => {
-                            setModalViewMode(project.pdfUrl ? 'pdf' : 'image');
-                            setSelectedProject(project);
-                          }}
-                          className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-white bg-[#092B2B] hover:bg-[#063C38] border border-white/25 hover:border-[#D7FF4F] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                          onClick={() =>
+                            downloadAuditPdf(
+                              project.title,
+                              project.link || 'https://any2digital.com/',
+                              project.excelData,
+                              project.image
+                            )
+                          }
+                          className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                         >
-                          <ImageIcon className="w-3.5 h-3.5 text-[#D7FF4F]" />
-                          <span>{project.pdfUrl ? 'View PDF' : 'View Report'}</span>
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>PDF Report</span>
                         </button>
-                        {project.pdfUrl ? (
-                          <a
-                            href={project.pdfUrl}
-                            download="Shanti_Sahyog_Humanised_SEO_Audit.pdf"
-                            className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                          >
-                            <FileText className="w-3.5 h-3.5" />
-                            <span>PDF Report</span>
-                          </a>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              downloadAuditPdf(
-                                project.title,
-                                project.link || 'https://any2digital.com/',
-                                project.excelData,
-                                project.image
-                              )
-                            }
-                            className="flex-1 px-3 py-2 rounded-lg text-xs font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-md transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                          >
-                            <FileText className="w-3.5 h-3.5" />
-                            <span>PDF Report</span>
-                          </button>
-                        )}
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
-          </div>
+          )}
 
-          {/* Carousel Dot Indicators */}
-          <div className="flex items-center justify-center gap-2 mt-8">
-            {tabProjects.map((_, dotIdx) => (
+          {/* Carousel Pagination Dots */}
+          <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+            {tabProjects.map((project, dotIdx) => (
               <button
-                key={dotIdx}
+                key={project.id}
+                type="button"
                 onClick={() => setCurrentIndex(dotIdx)}
                 className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  currentIndex === dotIdx ? 'w-8 bg-[#D7FF4F]' : 'w-2.5 bg-[#063C38] hover:bg-[#092B2B]'
+                  currentIndex === dotIdx
+                    ? 'w-8 bg-[#D7FF4F] shadow-[0_0_10px_rgba(215,255,79,0.5)]'
+                    : 'w-2.5 bg-white/25 hover:bg-[#D7FF4F]/60'
                 }`}
-                aria-label={`Go to slide ${dotIdx + 1}`}
+                aria-label={`Go to ${project.title}`}
               />
             ))}
           </div>
 
           {/* Call-to-action bar */}
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <button
-              onClick={() => onOpenContact(activeTab === 'Websites' ? 'WordPress Website Design' : activeTab === 'SEO Audits' ? 'SEO' : 'Social Media Marketing')}
+              type="button"
+              onClick={() =>
+                onOpenContact(
+                  activeTab === 'Websites'
+                    ? 'WordPress Website Design'
+                    : activeTab === 'SEO Audits'
+                    ? 'SEO'
+                    : 'Social Media Marketing'
+                )
+              }
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm sm:text-base font-bold text-[#050B0D] bg-[#D7FF4F] hover:bg-[#c5f035] shadow-xl shadow-black/40 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#050B0D]" />
-              <span>Request a Similar {activeTab === 'Websites' ? 'Website' : activeTab === 'SEO Audits' ? 'SEO Audit' : 'Social Media Plan'}</span>
+              <span>
+                Request a Similar{' '}
+                {activeTab === 'Websites'
+                  ? 'Website'
+                  : activeTab === 'SEO Audits'
+                  ? 'SEO Audit'
+                  : 'Social Media Plan'}
+              </span>
             </button>
           </div>
-
         </div>
-
       </div>
 
       {/* Case Study / Project Details Modal */}
@@ -485,6 +800,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
           >
             <button
               id="close-project-modal-btn"
+              type="button"
               onClick={() => setSelectedProject(null)}
               className="absolute top-4 right-4 z-40 w-11 h-11 rounded-full flex items-center justify-center bg-[#050B0D] hover:bg-[#D7FF4F] text-white hover:text-[#050B0D] border border-white/25 hover:border-[#D7FF4F] shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-md group"
               aria-label="Close project view"
@@ -587,7 +903,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
               ) : selectedProject.excelData && modalViewMode === 'excel' ? (
                 <ExcelSheetViewer
                   data={selectedProject.excelData}
-                  onUpdateData={(newData) => handleUpdateProjectExcelData(selectedProject.id, newData)}
+                  onUpdateData={(newData) =>
+                    handleUpdateProjectExcelData(selectedProject.id, newData)
+                  }
                   onUploadImageClick={() => triggerImageUploadFor(selectedProject.id)}
                 />
               ) : (
@@ -686,22 +1004,24 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                       <FileText className="w-4 h-4 text-[#D7FF4F]" />
                       <span>Download PDF</span>
                     </a>
-                  ) : (selectedProject.excelData || selectedProject.category === 'SEO Audits') && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        downloadAuditPdf(
-                          selectedProject.title,
-                          selectedProject.link || 'https://any2digital.com/',
-                          selectedProject.excelData,
-                          selectedProject.image
-                        )
-                      }
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#063C38] hover:bg-[#092B2B] border border-[#D7FF4F]/40 shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                    >
-                      <FileText className="w-4 h-4 text-[#D7FF4F]" />
-                      <span>Download PDF</span>
-                    </button>
+                  ) : (
+                    (selectedProject.excelData || selectedProject.category === 'SEO Audits') && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadAuditPdf(
+                            selectedProject.title,
+                            selectedProject.link || 'https://any2digital.com/',
+                            selectedProject.excelData,
+                            selectedProject.image
+                          )
+                        }
+                        className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#063C38] hover:bg-[#092B2B] border border-[#D7FF4F]/40 shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                      >
+                        <FileText className="w-4 h-4 text-[#D7FF4F]" />
+                        <span>Download PDF</span>
+                      </button>
+                    )
                   )}
                   <button
                     type="button"
@@ -713,6 +1033,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                     <span>Close Screen</span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       setSelectedProject(null);
                       onOpenContact(selectedProject.title);
@@ -725,7 +1046,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       )}
@@ -748,7 +1068,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenContact 
         onClose={() => setCropperTarget(null)}
         onApplyCrop={handleApplyCrop}
       />
-
     </section>
   );
 };
